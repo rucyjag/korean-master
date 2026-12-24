@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>韓国語マスター 最強テキスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f8; --card:#ffffff; --ink:#141a2e; --sub:#55607c; --line:#d9dfee;
+  --red:#cf3049; --blue:#2456c8; --blue-soft:#e3ebfd; --red-soft:#fde7eb;
+  --green:#0e7c5b; --green-soft:#dff3ec; --amber:#9a6206; --amber-soft:#fdf0d7;
+  --shadow:0 2px 14px rgba(20,26,46,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c101d; --card:#161c2e; --ink:#eef1fa; --sub:#a3adc6; --line:#2a3350;
+    --red:#ff6b81; --blue:#7ea4ff; --blue-soft:#1d2a4d; --red-soft:#3d1e28;
+    --green:#4cc9a2; --green-soft:#12352b; --amber:#f0bc5e; --amber-soft:#3a2d12;
+    --shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  font-size:16.5px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.kr{font-family:"Noto Sans KR","Noto Sans JP",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+button{font:inherit;cursor:pointer;min-height:40px}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.35;margin:0}
+p{margin:0 0 12px}
+small{color:var(--sub)}
+
+/* hero */
+.hero{padding:34px 0 8px;text-align:left}
+.hero .badge{display:inline-block;background:var(--red);color:#fff;font-weight:700;
+  font-size:13px;padding:3px 12px;border-radius:999px;letter-spacing:.04em}
+@media (prefers-color-scheme: dark){.hero .badge{color:#1a0d11}}
+.hero h1{font-size:clamp(30px,7vw,46px);font-weight:900;margin:14px 0 10px}
+.hero h1 .kr{color:var(--blue)}
+.hero .lead{font-size:17.5px;color:var(--sub);max-width:640px}
+.hero .goals{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.hero .goals span{background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow)}
+.cta{display:inline-block;margin-top:16px;background:var(--blue);color:#fff;text-decoration:none;
+  font-weight:900;font-size:17px;padding:13px 26px;border-radius:14px}
+@media (prefers-color-scheme: dark){.cta{color:#0c101d}}
+.cta2{display:inline-block;margin:16px 0 0 8px;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);text-decoration:none;font-weight:700;font-size:16px;
+  padding:12px 20px;border-radius:14px}
+
+/* nav */
+nav.toc{background:var(--bg);
+  padding:10px 0 8px;margin-top:22px;border-bottom:1px solid var(--line)}
+@media(min-width:700px){nav.toc{position:sticky;top:0;z-index:20}}
+nav.toc .row{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  font-size:14px;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+nav.toc a:active{background:var(--blue-soft)}
+
+/* sections */
+section{margin-top:44px;scroll-margin-top:96px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.sec-num{font-weight:900;font-size:15px;color:#fff;background:var(--blue);
+  border-radius:9px;padding:2px 11px}
+@media (prefers-color-scheme: dark){.sec-num{color:#0c101d}}
+.sec-head h2{font-size:clamp(23px,5.4vw,30px);font-weight:900}
+.sec-sub{color:var(--sub);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.card h3 .kr{color:var(--blue)}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15.5px}
+.note b:first-child{display:block;margin-bottom:2px}
+.note.warn{background:var(--amber-soft);color:var(--ink)}
+.note.good{background:var(--green-soft)}
+.note.info{background:var(--blue-soft)}
+.note.bad{background:var(--red-soft)}
+ul.tight{margin:6px 0 6px;padding-left:1.25em}
+ul.tight li{margin-bottom:6px}
+.big{font-size:19px;font-weight:700}
+.kr-lg{font-family:"Noto Sans KR",sans-serif;font-size:21px;font-weight:700}
+mark{background:var(--amber-soft);color:var(--ink);padding:0 4px;border-radius:4px}
+
+/* roadmap timeline */
+.road{list-style:none;margin:0;padding:0}
+.road li{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.road li:last-child{border-bottom:none}
+.road .when{flex:0 0 92px;font-weight:900;color:var(--red);font-size:15.5px;padding-top:2px}
+.road .what b{display:block;font-size:17px}
+.road .what span{color:var(--sub);font-size:15px}
+
+/* method rows */
+.method{display:grid;gap:10px}
+.method .m{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.method .m b.name{font-size:16.5px}
+.method .m .src{font-size:12.5px;font-weight:700;color:var(--blue);
+  background:var(--blue-soft);border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap}
+.method .m p{margin:4px 0 0;color:var(--sub);font-size:15.5px}
+@media(min-width:700px){.method{grid-template-columns:1fr 1fr}}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.tbl th{font-size:13.5px;color:var(--sub);letter-spacing:.03em}
+.tbl td .kr{font-weight:700;font-size:17px}
+.tbl-wrap{overflow-x:auto}
+@media(max-width:560px){.tbl{font-size:14.5px}.tbl td .kr{font-size:16px}}
+
+/* hangul grids */
+.grid{display:grid;gap:8px;margin:12px 0}
+.grid.v5{grid-template-columns:repeat(5,1fr)}
+.grid.c7{grid-template-columns:repeat(7,1fr)}
+@media(max-width:560px){.grid.c7{grid-template-columns:repeat(4,1fr)}}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:13px;
+  text-align:center;padding:10px 2px 8px}
+.cell .ch{font-family:"Noto Sans KR",sans-serif;font-size:30px;font-weight:900;line-height:1.25;display:block}
+.cell .rd{font-size:13px;color:var(--sub);font-weight:700;display:block;line-height:1.45}
+.cell .hint{font-size:11.5px;color:var(--sub);display:block;line-height:1.4;padding:0 3px}
+
+/* phrase list */
+.phrases{list-style:none;margin:0;padding:0}
+.phrases li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;
+  padding:9px 2px;border-bottom:1px dashed var(--line)}
+.phrases li:last-child{border-bottom:none}
+.phrases .ko{font-family:"Noto Sans KR",sans-serif;font-size:20px;font-weight:700}
+.phrases .ja{color:var(--sub);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:15px}
+.chips span .kr{font-weight:700;font-size:16.5px}
+.chips span small{margin-left:5px}
+
+/* reveal / quiz */
+.reveal{width:100%;text-align:left;background:var(--bg);border:1.5px dashed var(--line);
+  border-radius:14px;padding:14px 16px;color:var(--ink);margin-bottom:10px}
+.reveal .q{font-family:"Noto Sans KR",sans-serif;font-size:26px;font-weight:900}
+.reveal .tap{float:right;font-size:13px;font-weight:700;color:var(--blue);
+  background:var(--blue-soft);border-radius:999px;padding:3px 11px;margin-top:6px}
+.reveal .a{display:none;margin-top:8px;font-size:16.5px}
+.reveal.open{border-style:solid;border-color:var(--green)}
+.reveal.open .a{display:block}
+.reveal.open .tap{background:var(--green-soft);color:var(--green)}
+.drill-out{font-family:"Noto Sans KR",sans-serif;font-size:clamp(24px,6vw,32px);
+  font-weight:900;text-align:center;background:var(--blue-soft);border-radius:16px;
+  padding:20px 10px;margin:12px 0;min-height:84px;display:flex;align-items:center;justify-content:center}
+.drill-ja{text-align:center;color:var(--sub);margin-top:-6px;margin-bottom:12px;font-size:15.5px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pick button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+  padding:9px 18px;font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:18px;color:var(--ink)}
+.pick button small{font-family:"Noto Sans JP",sans-serif;font-size:13px;margin-left:6px}
+.pick button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pick button.sel small{color:#dbe6ff}
+@media (prefers-color-scheme: dark){.pick button.sel{color:#0c101d}.pick button.sel small{color:#2a3a66}}
+.selfcheck{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.selfcheck button{background:var(--card);border:1.5px solid var(--line);color:var(--ink);
+  border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px}
+.selfcheck button.done{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.prompt{background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.prompt p{flex:1;margin:0;font-size:15.5px}
+.copy{flex:0 0 auto;background:var(--blue);color:#fff;border:none;border-radius:10px;
+  padding:8px 14px;font-weight:700;font-size:14px}
+@media (prefers-color-scheme: dark){.copy{color:#0c101d}}
+.steps{counter-reset:st;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:st;display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(st);flex:0 0 34px;height:34px;border-radius:50%;
+  background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){.steps li::before{color:#1a0d11}}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--sub);font-size:15.5px}
+.point{border:1.5px dashed var(--amber);border-radius:14px;padding:13px 16px;
+  margin:14px 0;font-size:15.5px;background:var(--card)}
+.point .pt{display:inline-block;background:var(--amber-soft);color:var(--amber);
+  font-weight:900;font-size:13px;padding:2px 11px;border-radius:999px;margin-right:8px}
+.point .kr{font-weight:700}
+
+/* audio / app UI */
+body{padding-bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.audio-intro{margin-top:20px;background:var(--blue-soft);border-radius:16px;padding:15px 18px;font-size:15.5px}
+.audio-intro b{display:block;font-size:17px;margin-bottom:2px}
+#voiceNote{color:var(--amber);font-weight:700}
+.speak-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:var(--blue-soft);color:var(--blue);border:1.5px solid var(--line);
+  border-radius:999px;min-width:42px;min-height:42px;padding:6px 10px;
+  font-size:13.5px;font-weight:900;vertical-align:middle;flex:0 0 auto}
+.speak-btn svg{width:19px;height:19px;flex:0 0 auto}
+.speak-btn:active{background:var(--blue);color:#fff}
+.speak-btn.small{min-width:36px;min-height:36px;padding:4px 7px}
+.speak-btn.small svg{width:16px;height:16px}
+.cell{padding-bottom:10px}
+.cell .speak-btn{min-width:36px;min-height:36px;padding:3px;margin-top:6px}
+.cell .speak-btn svg{width:15px;height:15px}
+.phrases li .speak-btn{margin-left:auto}
+.chips span{display:inline-flex;align-items:center;gap:6px}
+.chips .speak-btn{min-width:34px;min-height:34px;padding:3px 6px}
+.chips .speak-btn svg{width:15px;height:15px}
+.tbl .speak-btn{margin-left:6px}
+.speakable{cursor:pointer;text-decoration:underline dotted var(--blue) 1.5px;text-underline-offset:4px}
+.speaking{background:var(--amber-soft)!important;border-radius:8px;outline:2px solid var(--amber)}
+.play-all{margin:4px 0 12px;background:var(--blue);color:#fff;border:none;border-radius:12px;
+  padding:10px 18px;font-weight:900;font-size:15.5px;display:inline-flex;align-items:center;gap:8px}
+.play-all svg{width:19px;height:19px}
+@media (prefers-color-scheme: dark){.play-all{color:#0c101d}}
+.drill-play{display:flex;justify-content:center;margin:0 0 12px}
+/* quiz */
+.quiz-q{font-size:17px;font-weight:700;margin-bottom:10px}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.quiz-choices button{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);
+  border-radius:14px;padding:14px 8px;font-size:18px;font-weight:900;min-height:56px}
+.quiz-choices button .kr{font-size:22px}
+.quiz-choices button.correct{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.quiz-choices button.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.quiz-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+.quiz-score{font-weight:900;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:15px}
+.quiz-feedback{font-weight:700;min-height:1.6em}
+.next-btn{background:var(--card);border:1.5px solid var(--blue);color:var(--blue);
+  border-radius:12px;padding:10px 18px;font-weight:900}
+/* progress */
+.progress-wrap{margin:12px 0 16px}
+.progress-label{font-weight:900;font-size:15.5px;margin-bottom:6px}
+.progress-bar{height:14px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:999px;transition:width .3s}
+@media (prefers-reduced-motion: reduce){.progress-fill{transition:none}}
+input[type="checkbox"].prog{width:24px;height:24px;accent-color:var(--blue);vertical-align:middle;cursor:pointer}
+.step-check{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:700;cursor:pointer}
+/* bottom player + nav */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);
+  border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(20,26,46,.12);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottombar .inner{max-width:880px;margin:0 auto}
+.player{display:flex;align-items:center;gap:7px;padding:8px 12px 6px}
+.player .status{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--sub);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;flex:0 0 auto}
+.seg button{border:none;background:transparent;color:var(--sub);font-weight:900;font-size:13.5px;
+  border-radius:999px;padding:7px 12px;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+@media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#0c101d}}
+.player .pbtn{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;
+  font-weight:900;font-size:13.5px;padding:8px 13px;min-height:40px;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:5px}
+.player .pbtn svg{width:16px;height:16px}
+.player .pbtn:disabled{opacity:.45;cursor:default}
+@media(max-width:560px){.player .status{display:none}.player{justify-content:center}}
+nav.tabs{display:flex;border-top:1px solid var(--line)}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--sub);font-size:11.5px;
+  font-weight:900;padding:7px 1px 9px;line-height:1.3;min-height:52px}
+nav.tabs a .ic{display:block;font-size:17px;line-height:1.25;font-family:"Noto Sans KR","Noto Sans JP",sans-serif}
+nav.tabs a.active{color:var(--blue);background:var(--blue-soft)}
+footer{margin-top:56px;color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+footer li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <span class="badge">完全ゼロ専用 ・ 旅行＋ドラマ字幕なし</span>
+  <h1>韓国語マスター<br><span class="kr">한국어</span> 最強テキスト</h1>
+  <p class="lead">触れたことがなくても大丈夫。日本語話者だけが使える近道を全部使い、効かない勉強を全部捨てた、最短ルートの1冊です。読むだけでは伸びません。<b>声に出す・見ずに思い出す</b>を前提に作ってあります。</p>
+  <div class="goals">
+    <span>目標1：旅行で喋れる</span>
+    <span>目標2：ドラマを字幕なしで</span>
+    <span>1日60分（30分版あり）</span>
+  </div>
+  <a class="cta" href="#lesson1">今日の第1課から始める →</a>
+  <a class="cta2" href="#method">まず方法を知る</a>
+  <div class="audio-intro">
+    <b>音が出ます。韓国語をタップしてください</b>
+    韓国語の文字（点線の下線）やスピーカーボタンをタップすると、発音が再生されます。速度の切替・繰り返し・停止は画面下のバーから。フレーズ集は「連続再生」でシャドーイングできます。聞き取りクイズは<a href="#quiz">第5章</a>にあります。
+    <span id="voiceNote"></span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <div class="row">
+    <a href="#method">0 方法と到達点</a>
+    <a href="#hangul">1 ハングル</a>
+    <a href="#core">2 核文型</a>
+    <a href="#phrases">3 フレーズ・単語</a>
+    <a href="#loop">4 毎日の回し方</a>
+    <a href="#memory">5 覚え方のコツ</a>
+    <a href="#plan">6 14日〜1年プラン</a>
+    <a href="#drama">7 ドラマ攻略</a>
+    <a href="#lesson1">8 今日の第1課</a>
+  </div>
+</nav>
+
+<section id="method">
+  <div class="sec-head"><span class="sec-num">0</span><h2>最強メソッドと、正直な到達点</h2></div>
+  <p class="sec-sub">世界の学習法を全部並べて、効く部品だけを組み合わせました。まず「いつ何ができるか」を正直に。</p>
+
+  <div class="card">
+    <h3>到達点ロードマップ（1日60分・毎日）</h3>
+    <ul class="road">
+      <li><div class="when">3日</div><div class="what"><b>看板とメニューが読める</b><span>ハングルが読めて、挨拶と「〜ください」が言える。</span></div></li>
+      <li><div class="when">2週間</div><div class="what"><b>旅行会話が回る</b><span>注文・値段・場所・お願い・数字・時間。相手の返事はキーワードで拾える。</span></div></li>
+      <li><div class="when">1〜2ヶ月</div><div class="what"><b>日常の意思疎通</b><span>過去・未来・したい・理由が言え、親切な相手と3〜5分話せる。</span></div></li>
+      <li><div class="when">3〜6ヶ月</div><div class="what"><b>ドラマが韓国語字幕で大意が取れる</b><span>字幕なしでも頻出セリフと流れは追える。完全理解はまだ先。</span></div></li>
+      <li><div class="when">9〜15ヶ月</div><div class="what"><b>慣れたドラマなら字幕なしで大意が分かる</b><span>同じシリーズ・日常会話中心の作品から卒業していく。</span></div></li>
+      <li><div class="when">18ヶ月〜</div><div class="what"><b>字幕なしで気楽に見られる</b><span>初見の作品でも大意理解。ここから先は語彙の量勝負。</span></div></li>
+    </ul>
+    <div class="note warn"><b>正直な前提</b>
+    米国国務省（FSI）の目安では、英語話者が韓国語を仕事レベルにするのに約2,200時間かかります。日本語話者は語順・助詞・漢字語のおかげでずっと有利ですが、それでも「字幕なしドラマ」には数千語の語彙が要ります。「3ヶ月で字幕なし完全理解」は、1日2時間以上＋毎日会話が条件。それ以外は嘘だと思ってください。1日2時間なら上の期間はおおよそ半分、30分なら約1.7倍です。</div>
+  </div>
+
+  <div class="card">
+    <h3>日本語話者の3つの武器</h3>
+    <ul class="tight">
+      <li><b>語順がほぼ同じ</b>（主語→目的語→動詞）。英語のような組み替えが要らない。<br><span class="kr-lg">저는 물을 마셔요.</span> ＝ 私は 水を 飲みます。</li>
+      <li><b>助詞の感覚がほぼ同じ</b>。は／が／を／に／で／も／だけ がそのまま対応する。</li>
+      <li><b>漢字語が大量に共通</b>。韓国語の単語の約6割は漢字由来で、音の対応を覚えれば知らない単語も推測できる。</li>
+    </ul>
+    <div class="chips">
+      <span><span class="kr">학교</span><small>学校</small></span>
+      <span><span class="kr">학생</span><small>学生</small></span>
+      <span><span class="kr">시간</span><small>時間</small></span>
+      <span><span class="kr">전화</span><small>電話</small></span>
+      <span><span class="kr">영화</span><small>映画</small></span>
+      <span><span class="kr">음악</span><small>音楽</small></span>
+      <span><span class="kr">식당</span><small>食堂</small></span>
+      <span><span class="kr">공항</span><small>空港</small></span>
+      <span><span class="kr">여행</span><small>旅行</small></span>
+      <span><span class="kr">가족</span><small>家族</small></span>
+      <span><span class="kr">문제</span><small>問題</small></span>
+      <span><span class="kr">질문</span><small>質問</small></span>
+    </div>
+  </div>
+
+  <h3 style="font-size:20px;font-weight:900;margin:22px 0 12px">世界の方法の「効く部品」だけを合成</h3>
+  <div class="method">
+    <div class="m"><b class="name">4つのバランス</b><span class="src">Nation Four Strands</span>
+      <p>意味中心のインプット／アウトプット／言語そのものの学習／流暢さ訓練を偏らせない。このテキストの毎日ループはこの配分で設計。</p></div>
+    <div class="m"><b class="name">分かる入力を大量に</b><span class="src">Krashen i+1</span>
+      <p>意味が7〜8割分かる音声・映像が一番伸びる。分からなすぎるドラマ垂れ流しは休憩であって勉強ではない。</p></div>
+    <div class="m"><b class="name">初日から喋って直してもらう</b><span class="src">Swain アウトプット仮説</span>
+      <p>喋って詰まった所こそ覚えるべき場所。知識が溜まってから喋るのではなく、喋るから溜まる。</p></div>
+    <div class="m"><b class="name">思い出す練習＋間隔復習</b><span class="src">SRS／検索練習の研究</span>
+      <p>眺める暗記より「見ずに言う→答え合わせ」。間違えた文だけを翌日・3日後・1週間後に再テスト。</p></div>
+    <div class="m"><b class="name">頻出語から先に</b><span class="src">頻度優先の語彙学習</span>
+      <p>目安として上位500語で日常会話の約75%、1,000語で約80%をカバー。まず核動詞30・形容詞20から。</p></div>
+    <div class="m"><b class="name">文ごと拾って覚える</b><span class="src">AJATT／Refold</span>
+      <p>ドラマのセリフを文ごと収集する「文マイニング」。ただし旅行目標があるので、沈黙期間は作らず初日から喋る。</p></div>
+    <div class="m"><b class="name">シャドーイング</b><span class="src">聞き取り＋発音の両取り</span>
+      <p>聞いた音を0.5秒遅れで重ねる。聞き取りと発音が同時に直る、唯一の両取り練習。</p></div>
+    <div class="m"><b class="name">日本語話者の近道</b><span class="src">漢字語・助詞・語順</span>
+      <p>英語話者向け教材の遠回りを全部省き、漢字語の音対応と助詞の直感を最初から武器にする。</p></div>
+  </div>
+
+  <div class="note bad"><b>捨てるもの（最短の正体はここ）</b>
+  敬語の最上級（<span class="kr">합쇼체</span>：〜<span class="kr">입니다</span>／〜<span class="kr">합니다</span>）を最初に覚えること／文法用語と活用表の暗記／単語帳の単独暗記／カタカナ読みへの依存（発音を壊す最大要因）／分からないドラマの垂れ流し／時代劇の言葉遣い。代わりに<b>ヘヨ体（〜<span class="kr">해요</span>）1本</b>で旅行も日常も全部回します。</div>
+</section>
+
+<section id="hangul">
+  <div class="sec-head"><span class="sec-num">1</span><h2>ハングル最速読解（2〜3日で終わらせる）</h2></div>
+  <p class="sec-sub">ハングルは「子音＋母音（＋下の子音）」を1ブロックに組むだけの表音文字。<span class="kr-lg">가</span> ＝ ㄱ（k/g）＋ ㅏ（a）。覚えるのは部品だけです。表は声に出しながら見てください。</p>
+
+  <div class="card">
+    <h3>母音10（まずこれだけ）</h3>
+    <div class="grid v5">
+      <div class="cell"><span class="ch">ㅏ</span><span class="rd">ア</span></div>
+      <div class="cell"><span class="ch">ㅓ</span><span class="rd">オ</span><span class="hint">口を縦に開く</span></div>
+      <div class="cell"><span class="ch">ㅗ</span><span class="rd">オ</span><span class="hint">唇を丸く</span></div>
+      <div class="cell"><span class="ch">ㅜ</span><span class="rd">ウ</span><span class="hint">唇を丸く突き出す</span></div>
+      <div class="cell"><span class="ch">ㅡ</span><span class="rd">ウ</span><span class="hint">唇を横に引く</span></div>
+      <div class="cell"><span class="ch">ㅣ</span><span class="rd">イ</span></div>
+      <div class="cell"><span class="ch">ㅐ</span><span class="rd">エ</span></div>
+      <div class="cell"><span class="ch">ㅔ</span><span class="rd">エ</span></div>
+      <div class="cell"><span class="ch">ㅑ</span><span class="rd">ヤ</span></div>
+      <div class="cell"><span class="ch">ㅕ</span><span class="rd">ヨ</span></div>
+    </div>
+    <div class="note info"><b>日本語にない2つの区別だけ意識する</b>
+    <span class="kr">ㅓ</span>（口を縦に開くオ）と <span class="kr">ㅗ</span>（唇を丸くするオ）、<span class="kr">ㅜ</span>（唇を突き出すウ）と <span class="kr">ㅡ</span>（唇を横に引くウ）。ここが聞き分けの第一関門です。<span class="kr">ㅐ</span> と <span class="kr">ㅔ</span> は現代の会話ではほぼ同じ音なので、区別は書き取りの時だけでOK。</div>
+    <p>残りの複合母音は組み合わせで読めます：<span class="kr-lg">ㅛ</span> ヨ／<span class="kr-lg">ㅠ</span> ユ／<span class="kr-lg">ㅘ</span> ワ／<span class="kr-lg">ㅝ</span> ウォ／<span class="kr-lg">ㅚ</span> ウェ／<span class="kr-lg">ㅟ</span> ウィ／<span class="kr-lg">ㅢ</span> ウィ（語頭ではウイ）。</p>
+  </div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>母音は<b>短い線の向き</b>で覚えます。縦棒で右向き＝<span class="kr">ㅏ</span>（ア）・左向き＝<span class="kr">ㅓ</span>（オ）、横棒で上向き＝<span class="kr">ㅗ</span>（オ）・下向き＝<span class="kr">ㅜ</span>（ウ）。線が2本になるとヤ行・ヨ行（<span class="kr">ㅑ ㅕ ㅛ ㅠ</span>）です。</div>
+
+  <div class="card">
+    <h3>子音14</h3>
+    <div class="grid c7">
+      <div class="cell"><span class="ch">ㄱ</span><span class="rd">k / g</span></div>
+      <div class="cell"><span class="ch">ㄴ</span><span class="rd">n</span></div>
+      <div class="cell"><span class="ch">ㄷ</span><span class="rd">t / d</span></div>
+      <div class="cell"><span class="ch">ㄹ</span><span class="rd">r / l</span></div>
+      <div class="cell"><span class="ch">ㅁ</span><span class="rd">m</span></div>
+      <div class="cell"><span class="ch">ㅂ</span><span class="rd">p / b</span></div>
+      <div class="cell"><span class="ch">ㅅ</span><span class="rd">s</span></div>
+      <div class="cell"><span class="ch">ㅇ</span><span class="rd">無音 / ン</span></div>
+      <div class="cell"><span class="ch">ㅈ</span><span class="rd">ch / j</span></div>
+      <div class="cell"><span class="ch">ㅊ</span><span class="rd">ch</span><span class="hint">息を強く</span></div>
+      <div class="cell"><span class="ch">ㅋ</span><span class="rd">k</span><span class="hint">息を強く</span></div>
+      <div class="cell"><span class="ch">ㅌ</span><span class="rd">t</span><span class="hint">息を強く</span></div>
+      <div class="cell"><span class="ch">ㅍ</span><span class="rd">p</span><span class="hint">息を強く</span></div>
+      <div class="cell"><span class="ch">ㅎ</span><span class="rd">h</span></div>
+    </div>
+    <ul class="tight">
+      <li>語頭では清く（カ・タ・パ）、語中では濁る（ガ・ダ・バ）。<span class="kr-lg">가게</span>（店）＝ カゲ。</li>
+      <li><span class="kr">ㅇ</span> は語頭では無音（母音の置き場所）、語末では「ン」。<span class="kr-lg">강</span> ＝ カン。</li>
+      <li>濃音 <span class="kr">ㄲ ㄸ ㅃ ㅆ ㅉ</span> は「詰まって強い」音。<span class="kr-lg">빠르다</span>（速い）のッパ。最初は真似で十分。</li>
+    </ul>
+  </div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>子音の形は<b>発音する口の形</b>が由来です。<span class="kr">ㅁ</span>＝唇（口の形）、<span class="kr">ㅅ</span>＝歯、<span class="kr">ㄴ</span>＝舌先が上の歯茎につく形、<span class="kr">ㅇ</span>＝喉の丸い形。形と口の動きを結ぶと、表を見なくても思い出せます。</div>
+
+  <div class="card">
+    <h3>パッチム（ブロック下の子音）は7音だけ</h3>
+    <p>書く文字は多くても、発音は7種類に潰れます。これが分かると一気に読めます。</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>音</th><th>文字</th><th>例</th></tr>
+      <tr><td>ク</td><td><span class="kr">ㄱ ㅋ ㄲ</span></td><td></td></tr>
+      <tr><td>ン（n）</td><td><span class="kr">ㄴ</span></td><td>舌先を上の歯茎につける</td></tr>
+      <tr><td>ッ（t）</td><td><span class="kr">ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ</span></td><td><span class="kr">옷</span>（服）＝ オッ</td></tr>
+      <tr><td>ル</td><td><span class="kr">ㄹ</span></td><td><span class="kr">물</span>（水）＝ ムル</td></tr>
+      <tr><td>ム</td><td><span class="kr">ㅁ</span></td><td>唇を閉じる</td></tr>
+      <tr><td>プ</td><td><span class="kr">ㅂ ㅍ</span></td><td><span class="kr">밥</span>（ご飯）＝ パプ</td></tr>
+      <tr><td>ン（ng）</td><td><span class="kr">ㅇ</span></td><td><span class="kr">방</span>（部屋）＝ パン</td></tr>
+    </table></div>
+    <div class="note warn"><b>3つの「ン」を分ける</b>
+    日本語の「ン」は1つですが、韓国語は <span class="kr">ㄴ</span>（舌先）／<span class="kr">ㅁ</span>（唇）／<span class="kr">ㅇ</span>（喉の奥）の3つ。ドラマの聞き取りで単語が拾えるかどうかは、ここの聞き分けで決まります。</div>
+  </div>
+
+  <div class="card">
+    <h3>頻出の音変化だけ（これ以外は後回し）</h3>
+    <ul class="tight">
+      <li><b>連音</b>：パッチムの次に母音が来ると、下の子音が上に移る。<br>
+        <span class="kr-lg">한국어</span>（韓国語）→ <span class="kr">[한구거]</span> ハングゴ／<span class="kr-lg">먹어요</span>（食べます）→ <span class="kr">[머거요]</span> モゴヨ</li>
+      <li><b>鼻音化</b>：<span class="kr">ㄱㄷㅂ</span> の後に <span class="kr">ㄴㅁ</span> が来ると鼻の音に変わる。<br>
+        <span class="kr-lg">감사합니다</span> → <span class="kr">[감사함니다]</span> カムサハムニダ</li>
+      <li><b><span class="kr">ㅎ</span> の弱化</b>：<span class="kr-lg">좋아요</span>（いいです）→ <span class="kr">[조아요]</span> チョアヨ</li>
+      <li><b>口蓋化</b>：<span class="kr-lg">같이</span>（一緒に）→ <span class="kr">[가치]</span> カチ</li>
+    </ul>
+    <p>読みに詰まったら「書いてある通り」ではなく「音の塊」で聞き直すのがコツです。</p>
+  </div>
+</section>
+
+<section id="core">
+  <div class="sec-head"><span class="sec-num">2</span><h2>これだけで喋れる核文型</h2></div>
+  <p class="sec-sub">文法用語は覚えません。型を「文ごと」覚えて、単語だけ差し替えます。語尾はヘヨ体1本です。</p>
+
+  <div class="card">
+    <h3>助詞（日本語と対応）</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>韓国語</th><th>日本語</th><th>例</th></tr>
+      <tr><td><span class="kr">은/는</span></td><td>は</td><td><span class="kr">저는</span> 私は</td></tr>
+      <tr><td><span class="kr">이/가</span></td><td>が</td><td><span class="kr">물이</span> 水が</td></tr>
+      <tr><td><span class="kr">을/를</span></td><td>を</td><td><span class="kr">물을</span> 水を</td></tr>
+      <tr><td><span class="kr">에</span></td><td>に（場所・時間）</td><td><span class="kr">학교에</span> 学校に</td></tr>
+      <tr><td><span class="kr">에서</span></td><td>で（場所）</td><td><span class="kr">식당에서</span> 食堂で</td></tr>
+      <tr><td><span class="kr">으로/로</span></td><td>で（手段）・へ</td><td><span class="kr">버스로</span> バスで</td></tr>
+      <tr><td><span class="kr">도</span></td><td>も</td><td><span class="kr">저도</span> 私も</td></tr>
+      <tr><td><span class="kr">만</span></td><td>だけ</td><td><span class="kr">이것만</span> これだけ</td></tr>
+      <tr><td><span class="kr">부터/까지</span></td><td>から／まで</td><td><span class="kr">오늘부터</span> 今日から</td></tr>
+      <tr><td><span class="kr">하고</span></td><td>と</td><td><span class="kr">친구하고</span> 友達と</td></tr>
+      <tr><td><span class="kr">에게</span></td><td>に（人）</td><td><span class="kr">친구에게</span> 友達に</td></tr>
+    </table></div>
+    <p><small>パッチムあり→<span class="kr">은/이/을</span>、なし→<span class="kr">는/가/를</span>。迷ったら聞こえた方でいい、通じます。</small></p>
+  </div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>助詞は新しく覚えるものではなく、<b>日本語の助詞を置き換える</b>だけです。「私は水を飲みます」→「<span class="kr">저는 물을 마셔요</span>」と、語順そのままで単語と助詞だけ差し替えて声に出してください。</div>
+
+  <div class="card">
+    <h3>ヘヨ体の作り方（現在）</h3>
+    <ul class="tight">
+      <li>語幹の最後の母音が <span class="kr">ㅏ/ㅗ</span> → <b>-<span class="kr">아요</span></b>：<span class="kr">가다</span>（行く）→ <span class="kr-lg">가요</span>、<span class="kr">보다</span>（見る）→ <span class="kr-lg">봐요</span></li>
+      <li>それ以外 → <b>-<span class="kr">어요</span></b>：<span class="kr">먹다</span>（食べる）→ <span class="kr-lg">먹어요</span>、<span class="kr">마시다</span>（飲む）→ <span class="kr-lg">마셔요</span></li>
+      <li><span class="kr">하다</span>（する）→ <b><span class="kr">해요</span></b>：<span class="kr">공부하다</span>（勉強する）→ <span class="kr-lg">공부해요</span></li>
+    </ul>
+    <p>よく使う不規則は文ごと覚えます：<span class="kr">듣다→들어요</span>（聞く）／<span class="kr">춥다→추워요</span>（寒い）／<span class="kr">모르다→몰라요</span>（分からない）／<span class="kr">주다→줘요</span>（あげる・くれる）／<span class="kr">되다→돼요</span>（なる・いい）</p>
+  </div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>ヘヨ体は活用表で覚えず、<b>音の塊ごと</b>口に入れます。<span class="kr">먹어요</span>（食べます）・<span class="kr">마셔요</span>（飲みます）・<span class="kr">공부해요</span>（勉強します）をそれぞれ1つの音として繰り返すと、規則は後から自然についてきます。</div>
+
+  <div class="card">
+    <h3>核の語尾12（これで日常の9割）</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>意味</th><th>形</th><th>例</th></tr>
+      <tr><td>〜です／ではありません</td><td><span class="kr">이에요/예요</span>、<span class="kr">이/가 아니에요</span></td><td><span class="kr">학생이에요.</span> 学生です</td></tr>
+      <tr><td>あります／ありません</td><td><span class="kr">있어요 / 없어요</span></td><td><span class="kr">시간이 있어요.</span> 時間があります</td></tr>
+      <tr><td>過去 〜しました</td><td><span class="kr">-았/었어요</span>、<span class="kr">했어요</span></td><td><span class="kr">먹었어요.</span> 食べました</td></tr>
+      <tr><td>未来 〜します／でしょう</td><td><span class="kr">-(으)ㄹ 거예요</span></td><td><span class="kr">갈 거예요.</span> 行きます</td></tr>
+      <tr><td>〜したい</td><td><span class="kr">-고 싶어요</span></td><td><span class="kr">먹고 싶어요.</span> 食べたい</td></tr>
+      <tr><td>〜してください</td><td><span class="kr">-아/어 주세요</span></td><td><span class="kr">도와주세요.</span> 助けてください</td></tr>
+      <tr><td>〜できます／できません</td><td><span class="kr">-(으)ㄹ 수 있어요/없어요</span></td><td><span class="kr">말할 수 있어요.</span> 話せます</td></tr>
+      <tr><td>〜しなければ</td><td><span class="kr">-아/어야 해요</span></td><td><span class="kr">가야 해요.</span> 行かなければ</td></tr>
+      <tr><td>〜ので／〜て</td><td><span class="kr">-아/어서</span></td><td><span class="kr">맛있어서 좋아요.</span> 美味しくて好きです</td></tr>
+      <tr><td>〜ですが</td><td><span class="kr">-지만</span></td><td><span class="kr">비싸지만 좋아요.</span> 高いけどいいです</td></tr>
+      <tr><td>もし〜なら</td><td><span class="kr">-(으)면</span></td><td><span class="kr">시간이 있으면 가요.</span> 時間があれば行きます</td></tr>
+      <tr><td>〜の時</td><td><span class="kr">-(으)ㄹ 때</span></td><td><span class="kr">먹을 때</span> 食べる時</td></tr>
+    </table></div>
+    <p><b>否定</b>：<span class="kr">안</span>＋動詞（<span class="kr">안 가요</span> 行きません）／<span class="kr">못</span>＋動詞（<span class="kr">못 가요</span> 行けません）<br>
+    <b>疑問</b>：語尾を上げるだけ。疑問詞は <span class="kr">뭐</span>（何）<span class="kr">언제</span>（いつ）<span class="kr">어디</span>（どこ）<span class="kr">누구</span>（誰）<span class="kr">왜</span>（なぜ）<span class="kr">어떻게</span>（どう）<span class="kr">얼마</span>（いくら）<span class="kr">몇</span>（いくつ）</p>
+  </div>
+
+  <div class="card">
+    <h3>数字は2系統、用途で固定</h3>
+    <ul class="tight">
+      <li><b>漢数詞</b>（値段・時間の分・電話・日付）：<span class="kr-lg">일 이 삼 사 오 육 칠 팔 구 십 백 천 만</span><br>
+        → <span class="kr">만 원</span>（1万ウォン）、<span class="kr">삼십 분</span>（30分）</li>
+      <li><b>固有数詞</b>（個数・時間の時）：<span class="kr-lg">하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열</span><br>
+        → <span class="kr">맥주 두 개</span>（ビール2つ）、<span class="kr">세 시</span>（3時）。名詞の前では <span class="kr">한 두 세 네</span> に縮む。</li>
+    </ul>
+    <div class="note warn"><b>旅行で一番事故るのは数字の聞き取り</b>毎日2分、値段と時間を聞き取る練習を別枠で入れてください（第4章のループに組み込み済み）。</div>
+  </div>
+  <div class="point"><span class="pt">覚え方ポイント</span>数字は表で暗記せず、<b>値段の聞き取りとセット</b>で覚えます。「<span class="kr">만 원</span>（1万ウォン）」「<span class="kr">오천 원</span>（5千ウォン）」を聞いて金額を言う練習を毎日2分。旅行で一番使う数字から先に耳に入ります。</div>
+</section>
+
+<section id="phrases">
+  <div class="sec-head"><span class="sec-num">3</span><h2>場面別フレーズと核単語</h2></div>
+  <p class="sec-sub">カタカナは付けません（第1課だけ例外）。ハングルを読み、声に出して覚えます。単語は必ず文の中で。</p>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>フレーズは一覧で眺めず、<b>場面ごと演じて</b>覚えます。食堂に入るつもりで「<span class="kr">저기요. 메뉴 주세요. 이거 주세요. 계산해 주세요.</span>」と流れで言うと、単語ではなく「場面の台本」として残ります。</div>
+
+  <div class="card"><h3>挨拶・基本</h3><ul class="phrases">
+    <li><span class="ko">안녕하세요.</span><span class="ja">こんにちは</span></li>
+    <li><span class="ko">감사합니다.</span><span class="ja">ありがとうございます</span></li>
+    <li><span class="ko">죄송합니다.</span><span class="ja">すみません（謝罪）</span></li>
+    <li><span class="ko">저기요.</span><span class="ja">すみません（呼びかけ）</span></li>
+    <li><span class="ko">괜찮아요.</span><span class="ja">大丈夫です</span></li>
+    <li><span class="ko">좋아요.</span><span class="ja">いいです</span></li>
+    <li><span class="ko">네 / 아니요.</span><span class="ja">はい / いいえ</span></li>
+    <li><span class="ko">모르겠어요.</span><span class="ja">分かりません</span></li>
+    <li><span class="ko">천천히 말해 주세요.</span><span class="ja">ゆっくり話してください</span></li>
+    <li><span class="ko">다시 한번 말해 주세요.</span><span class="ja">もう一度言ってください</span></li>
+    <li><span class="ko">한국어를 공부하고 있어요.</span><span class="ja">韓国語を勉強しています</span></li>
+    <li><span class="ko">일본에서 왔어요.</span><span class="ja">日本から来ました</span></li>
+  </ul></div>
+
+  <div class="card"><h3>食事</h3><ul class="phrases">
+    <li><span class="ko">메뉴 주세요.</span><span class="ja">メニューください</span></li>
+    <li><span class="ko">이거 주세요.</span><span class="ja">これください</span></li>
+    <li><span class="ko">추천해 주세요.</span><span class="ja">おすすめしてください</span></li>
+    <li><span class="ko">맵지 않게 해 주세요.</span><span class="ja">辛くしないでください</span></li>
+    <li><span class="ko">물 주세요.</span><span class="ja">水ください</span></li>
+    <li><span class="ko">맛있어요.</span><span class="ja">美味しいです</span></li>
+    <li><span class="ko">잘 먹었습니다.</span><span class="ja">ごちそうさまでした</span></li>
+    <li><span class="ko">계산해 주세요.</span><span class="ja">お会計お願いします</span></li>
+    <li><span class="ko">포장해 주세요.</span><span class="ja">持ち帰りにしてください</span></li>
+  </ul></div>
+
+  <div class="card"><h3>買い物</h3><ul class="phrases">
+    <li><span class="ko">얼마예요?</span><span class="ja">いくらですか</span></li>
+    <li><span class="ko">너무 비싸요.</span><span class="ja">高すぎます</span></li>
+    <li><span class="ko">깎아 주세요.</span><span class="ja">まけてください</span></li>
+    <li><span class="ko">다른 색 있어요?</span><span class="ja">他の色ありますか</span></li>
+    <li><span class="ko">입어 봐도 돼요?</span><span class="ja">試着してもいいですか</span></li>
+    <li><span class="ko">이걸로 할게요.</span><span class="ja">これにします</span></li>
+    <li><span class="ko">카드 돼요?</span><span class="ja">カード使えますか</span></li>
+  </ul></div>
+
+  <div class="card"><h3>移動</h3><ul class="phrases">
+    <li><span class="ko">___ 어디예요?</span><span class="ja">___はどこですか</span></li>
+    <li><span class="ko">___에 어떻게 가요?</span><span class="ja">___へどう行きますか</span></li>
+    <li><span class="ko">여기서 멀어요?</span><span class="ja">ここから遠いですか</span></li>
+    <li><span class="ko">걸어서 몇 분이에요?</span><span class="ja">歩いて何分ですか</span></li>
+    <li><span class="ko">___에서 세워 주세요.</span><span class="ja">___で止めてください（タクシー）</span></li>
+    <li><span class="ko">화장실 어디예요?</span><span class="ja">トイレはどこですか</span></li>
+  </ul></div>
+
+  <div class="card"><h3>困ったとき</h3><ul class="phrases">
+    <li><span class="ko">도와주세요.</span><span class="ja">助けてください</span></li>
+    <li><span class="ko">길을 잃었어요.</span><span class="ja">道に迷いました</span></li>
+    <li><span class="ko">아파요.</span><span class="ja">痛いです／具合が悪いです</span></li>
+    <li><span class="ko">병원에 가야 해요.</span><span class="ja">病院に行かなければなりません</span></li>
+    <li><span class="ko">여권을 잃어버렸어요.</span><span class="ja">パスポートをなくしました</span></li>
+    <li><span class="ko">사진 찍어 주세요.</span><span class="ja">写真を撮ってください</span></li>
+  </ul></div>
+
+  <div class="card"><h3>会話をつなぐ</h3><ul class="phrases">
+    <li><span class="ko">진짜요?</span><span class="ja">本当ですか</span></li>
+    <li><span class="ko">대박.</span><span class="ja">すごい（口語）</span></li>
+    <li><span class="ko">그렇구나.</span><span class="ja">なるほど</span></li>
+    <li><span class="ko">저도 그래요.</span><span class="ja">私もそうです</span></li>
+    <li><span class="ko">왜요?</span><span class="ja">なぜですか</span></li>
+    <li><span class="ko">언제요?</span><span class="ja">いつですか</span></li>
+    <li><span class="ko">같이 가요.</span><span class="ja">一緒に行きましょう</span></li>
+    <li><span class="ko">다음에 또 만나요.</span><span class="ja">また会いましょう</span></li>
+  </ul></div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>単語は<b>反対語と対</b>で、動詞は<b>一緒に使う名詞とセット</b>で覚えます。<span class="kr">커요/작아요</span>（大きい/小さい）、<span class="kr">밥을 먹어요</span>（ご飯を食べます）、<span class="kr">사진을 찍어요</span>（写真を撮ります）。思い出す手がかりが2つに増えます（詳しくは第5章）。</div>
+
+  <div class="card">
+    <h3>核動詞30（ヘヨ体で覚える）</h3>
+    <div class="chips">
+      <span><span class="kr">가요</span><small>行く</small></span><span><span class="kr">와요</span><small>来る</small></span>
+      <span><span class="kr">먹어요</span><small>食べる</small></span><span><span class="kr">마셔요</span><small>飲む</small></span>
+      <span><span class="kr">봐요</span><small>見る</small></span><span><span class="kr">들어요</span><small>聞く</small></span>
+      <span><span class="kr">말해요</span><small>話す</small></span><span><span class="kr">사요</span><small>買う</small></span>
+      <span><span class="kr">팔아요</span><small>売る</small></span><span><span class="kr">만나요</span><small>会う</small></span>
+      <span><span class="kr">알아요</span><small>知っている</small></span><span><span class="kr">몰라요</span><small>分からない</small></span>
+      <span><span class="kr">좋아해요</span><small>好き</small></span><span><span class="kr">원해요</span><small>欲しい</small></span>
+      <span><span class="kr">필요해요</span><small>必要だ</small></span><span><span class="kr">일해요</span><small>働く</small></span>
+      <span><span class="kr">공부해요</span><small>勉強する</small></span><span><span class="kr">자요</span><small>寝る</small></span>
+      <span><span class="kr">일어나요</span><small>起きる</small></span><span><span class="kr">앉아요</span><small>座る</small></span>
+      <span><span class="kr">서요</span><small>立つ</small></span><span><span class="kr">걸어요</span><small>歩く</small></span>
+      <span><span class="kr">뛰어요</span><small>走る</small></span><span><span class="kr">타요</span><small>乗る</small></span>
+      <span><span class="kr">내려요</span><small>降りる</small></span><span><span class="kr">열어요</span><small>開ける</small></span>
+      <span><span class="kr">닫아요</span><small>閉める</small></span><span><span class="kr">줘요</span><small>あげる</small></span>
+      <span><span class="kr">받아요</span><small>もらう</small></span><span><span class="kr">기다려요</span><small>待つ</small></span>
+    </div>
+    <h3 style="margin-top:18px">核形容詞20</h3>
+    <div class="chips">
+      <span><span class="kr">좋아요</span><small>良い</small></span><span><span class="kr">나빠요</span><small>悪い</small></span>
+      <span><span class="kr">커요</span><small>大きい</small></span><span><span class="kr">작아요</span><small>小さい</small></span>
+      <span><span class="kr">많아요</span><small>多い</small></span><span><span class="kr">적어요</span><small>少ない</small></span>
+      <span><span class="kr">비싸요</span><small>高い</small></span><span><span class="kr">싸요</span><small>安い</small></span>
+      <span><span class="kr">맛있어요</span><small>美味しい</small></span><span><span class="kr">매워요</span><small>辛い</small></span>
+      <span><span class="kr">더워요</span><small>暑い</small></span><span><span class="kr">추워요</span><small>寒い</small></span>
+      <span><span class="kr">빨라요</span><small>速い</small></span><span><span class="kr">느려요</span><small>遅い</small></span>
+      <span><span class="kr">쉬워요</span><small>簡単</small></span><span><span class="kr">어려워요</span><small>難しい</small></span>
+      <span><span class="kr">바빠요</span><small>忙しい</small></span><span><span class="kr">피곤해요</span><small>疲れた</small></span>
+      <span><span class="kr">재미있어요</span><small>面白い</small></span><span><span class="kr">예뻐요</span><small>きれい</small></span>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="sec-head"><span class="sec-num">4</span><h2>毎日の回し方</h2></div>
+  <p class="sec-sub">順番が大事。<b>復習 → 聞く → 新しい型 → 喋る</b>。喋る時間は絶対に削りません。テキストを眺める時間はゼロに近づけて、「見ずに言う→答え合わせ」を繰り返します。</p>
+
+  <div class="card">
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>配分</th><th>60分</th><th>30分</th><th>やること</th></tr>
+      <tr><td><b>復習</b></td><td>10分</td><td>5分</td><td>昨日間違えた文だけを、見ずに声に出して再テスト</td></tr>
+      <tr><td><b>聞く＋シャドーイング</b></td><td>20分</td><td>10分</td><td>同じ音声を3回：聞く→小声で重ねる→原文なしで重ねる。15日目からはドラマシーン（第7章）</td></tr>
+      <tr><td><b>新しい型</b></td><td>15分</td><td>7分</td><td>型1つ＋単語差し替え10文を口頭で。うち数字の聞き取り2分</td></tr>
+      <tr><td><b>喋る</b></td><td>15分</td><td>8分</td><td>会話練習（ロールプレイ）or 独り言実況。間違えた文を最大5つメモして翌日の復習へ</td></tr>
+    </table></div>
+    <div class="note good"><b>独り言ドリル（最強の無料練習）</b>
+    目に入るもの・今やることを韓国語で実況します。「<span class="kr">지금 밥을 먹어요. 맛있어요. 물을 마셔요.</span>」言えない単語が出たら、それだけ調べる。1日3回×2分で、単語が「知っている」から「出てくる」に変わります。</div>
+  </div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>復習は全部やり直さず、<b>昨日間違えた文だけ</b>を「見ずに言う→答え合わせ」します。スラスラ言えた文は卒業させて、思い出せなかった文だけ翌日に回す。これが時間を半分にするコツです。</div>
+
+  <div class="card">
+    <h3>会話練習の合言葉（コピーしてチャットに貼る）</h3>
+    <div class="prompt"><p>会話練習、旅行編5分。韓国語で1文ずつ質問して。私が答えたら次の質問。間違いは最後に3つだけ直して</p><button class="copy" type="button">コピー</button></div>
+    <div class="prompt"><p>今日の型は「-고 싶어요」。差し替えドリルを10問出して</p><button class="copy" type="button">コピー</button></div>
+    <div class="prompt"><p>私の韓国語を直して。まず正しい文だけ、理由は1行で</p><button class="copy" type="button">コピー</button></div>
+    <div class="prompt"><p>ドラマのセリフを聞き取り練習にしたい。短い文を出して、意味を当てさせる形式で</p><button class="copy" type="button">コピー</button></div>
+    <div class="prompt"><p>音声でこのフレーズ集を読んで。1文ごとに間を空けて</p><button class="copy" type="button">コピー</button></div>
+    <p><small>ルール：会話中は直さない（流れを止めない）。修正は最後にまとめて最大3つ。間違えた文は翌日最初に再テスト。</small></p>
+  </div>
+</section>
+
+<section id="memory">
+  <div class="sec-head"><span class="sec-num">5</span><h2>覚え方のコツ</h2></div>
+  <p class="sec-sub">同じ時間でも、覚え方で定着は大きく変わります。ここは「何を覚えるか」ではなく「どう覚えるか」の章です。全部を一度にやる必要はありません。まず1つ目の原則だけ守ってください。</p>
+
+  <div class="card">
+    <h3>大原則：見ずに思い出して、声に出す</h3>
+    <p>テキストを読み返すだけでは、ほとんど残りません。記憶に残るのは<b>「思い出そうとする」行為そのもの</b>です。やり方は毎回同じ3ステップ。</p>
+    <ol class="steps">
+      <li><div><b>答えを隠して、先に言う</b><span>日本語だけ見て韓国語を声に出す。5秒考えて出なければ、粘らず答えを開く。</span></div></li>
+      <li><div><b>答え合わせをして、正しい文をもう一度言う</b><span>間違えた文ほど残ります。恥ずかしがらず、間違いを歓迎してください。</span></div></li>
+      <li><div><b>間違えた文だけ、翌日の復習に回す</b><span>言えた文は卒業。復習リストは短いほど続きます。</span></div></li>
+    </ol>
+    <p style="margin-top:14px">試しにやってみましょう。答えを開く前に、声に出してからタップしてください。</p>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q" style="font-family:'Noto Sans JP',sans-serif;font-size:20px">「水ください」を韓国語で</span><span class="tap">答えを見る</span><span class="a"><span class="kr-lg">물 주세요.</span>　言えましたか？ 言えなかったら、声に出して3回言ってから次へ。</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q" style="font-family:'Noto Sans JP',sans-serif;font-size:20px">「高い」と「安い」を韓国語で</span><span class="tap">答えを見る</span><span class="a"><span class="kr-lg">비싸요 / 싸요</span>　反対語は対で思い出すのがコツです（下の「対で覚える」参照）。</span></button>
+  </div>
+
+  <div class="card">
+    <h3>間隔反復：忘れる直前に思い出す</h3>
+    <p>覚えた文は、放っておくと忘れます。でも<b>忘れかけた頃に思い出す</b>と、次はもっと長く残ります。新しい文はこの間隔で再テストしてください。</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>タイミング</th><th>やること</th></tr>
+      <tr><td><b>当日</b></td><td>覚えた直後に、見ずに言えるか確認</td></tr>
+      <tr><td><b>翌日</b></td><td>朝の復習で再テスト。言えなければ当日分に戻す</td></tr>
+      <tr><td><b>3日後</b></td><td>もう一度。ここで言えた文はかなり安定</td></tr>
+      <tr><td><b>1週間後</b></td><td>会話練習や独り言で実際に使ってみる</td></tr>
+      <tr><td><b>2週間後</b></td><td>言えたら卒業。言えなければ3日後の間隔に戻す</td></tr>
+    </table></div>
+    <ul class="tight">
+      <li><b>戻すのは間違えたものだけ。</b>全部を毎回やり直すと、復習が膨らんで続きません。</li>
+      <li><b>1日の新規は文5〜10個まで</b>（型1つ＋差し替え文）。復習が15分を超える日は、新規を止めて復習だけにしてください。詰め込みすぎが一番の挫折原因です。</li>
+      <li>アプリを使わなくても、間違いノート（下記）に日付を書いておけば同じことができます。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>チャンクで覚える：単語ではなく「塊」ごと</h3>
+    <p><span class="kr">물</span>＝水、と単独で覚えても、注文の場面では出てきません。<b>使う形のまま塊で</b>覚えます。</p>
+    <ul class="phrases">
+      <li><span class="ko">물 주세요.</span><span class="ja">水ください（물 だけ覚えるより先にこれ）</span></li>
+      <li><span class="ko">계산해 주세요.</span><span class="ja">お会計お願いします</span></li>
+      <li><span class="ko">천천히 말해 주세요.</span><span class="ja">ゆっくり話してください</span></li>
+      <li><span class="ko">이거 얼마예요?</span><span class="ja">これはいくらですか</span></li>
+    </ul>
+    <p style="margin-top:12px">塊を1つ覚えたら、<b>型＋差し替え</b>で広げます。<span class="kr">___ 주세요</span> の空欄に <span class="kr">물・맥주・커피・메뉴</span> を入れて言う（第8章のドリルと同じやり方）。型が口に入ると、新しい単語を1つ知るだけで言える文が一気に増えます。</p>
+  </div>
+
+  <div class="card">
+    <h3>漢字語の音対応：日本語から推測する</h3>
+    <p>韓国語の単語の約6割は漢字由来です。日本語の音読みと韓国語の読みには対応のパターンがあるので、知らない単語でも「たぶんこう読む・こういう意味」と推測できます。完全に機械的ではないので、推測したら必ず確認してください。</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>漢字</th><th>日本語（音読み）</th><th>韓国語</th><th>例</th></tr>
+      <tr><td>学</td><td>がく</td><td><span class="kr">학</span></td><td><span class="kr">학교</span> 学校・<span class="kr">학생</span> 学生</td></tr>
+      <tr><td>校</td><td>こう</td><td><span class="kr">교</span></td><td><span class="kr">학교</span> 学校</td></tr>
+      <tr><td>時</td><td>じ</td><td><span class="kr">시</span></td><td><span class="kr">시간</span> 時間・<span class="kr">시계</span> 時計</td></tr>
+      <tr><td>間</td><td>かん</td><td><span class="kr">간</span></td><td><span class="kr">시간</span> 時間</td></tr>
+      <tr><td>電</td><td>でん</td><td><span class="kr">전</span></td><td><span class="kr">전화</span> 電話・<span class="kr">전기</span> 電気</td></tr>
+      <tr><td>話</td><td>わ</td><td><span class="kr">화</span></td><td><span class="kr">전화</span> 電話・<span class="kr">대화</span> 会話</td></tr>
+      <tr><td>家</td><td>か</td><td><span class="kr">가</span></td><td><span class="kr">가족</span> 家族・<span class="kr">가구</span> 家具</td></tr>
+      <tr><td>族</td><td>ぞく</td><td><span class="kr">족</span></td><td><span class="kr">가족</span> 家族</td></tr>
+      <tr><td>音</td><td>おん</td><td><span class="kr">음</span></td><td><span class="kr">음악</span> 音楽</td></tr>
+      <tr><td>食</td><td>しょく</td><td><span class="kr">식</span></td><td><span class="kr">식당</span> 食堂</td></tr>
+    </table></div>
+    <ul class="tight">
+      <li><b>「〜く」で終わる漢字</b>（学・族・食）は、韓国語では <span class="kr">ㄱ</span> パッチムになりやすい：<span class="kr">학・족・식</span>。</li>
+      <li><b>「〜ん」で終わる漢字</b>（間・電・音）は、鼻の音のパッチム（<span class="kr">ㄴ・ㅁ・ㅇ</span> のどれか）になる：<span class="kr">간・전・음</span>。</li>
+      <li>最初の子音は少しずれることがあります（がく→<span class="kr">학</span>、でん→<span class="kr">전</span>）。「だいたい似ている」で推測して、確認するのが正しい使い方です。</li>
+    </ul>
+    <p><b>芋づるの作り方：</b>1文字覚えたら、同じ文字の単語をまとめて拾います。</p>
+    <div class="chips">
+      <span><span class="kr">학교</span><small>学校</small></span>
+      <span><span class="kr">학생</span><small>学生</small></span>
+      <span><span class="kr">학원</span><small>塾・学院</small></span>
+      <span><span class="kr">대학</span><small>大学</small></span>
+      <span><span class="kr">전화</span><small>電話</small></span>
+      <span><span class="kr">전기</span><small>電気</small></span>
+      <span><span class="kr">전철</span><small>電車</small></span>
+      <span><span class="kr">시간</span><small>時間</small></span>
+      <span><span class="kr">시계</span><small>時計</small></span>
+      <span><span class="kr">시장</span><small>市場</small></span>
+    </div>
+    <div class="note warn"><b>例外は文ごと覚える</b>
+    音や意味がずれるものもあります。勉強＝<span class="kr">공부</span>（<span class="kr">공부해요</span> 勉強します）、汽車＝<span class="kr">기차</span>（韓国語では電車全般）。こういうものは推測に頼らず、文の塊で覚えてください。</div>
+  </div>
+
+  <div class="card">
+    <h3>対で覚える・組み合わせで覚える</h3>
+    <p><b>反対語ペア</b>は、片方を思い出すともう片方がついてきます。必ず両方をセットで声に出してください。</p>
+    <div class="chips">
+      <span><span class="kr">커요 / 작아요</span><small>大きい / 小さい</small></span>
+      <span><span class="kr">비싸요 / 싸요</span><small>高い / 安い</small></span>
+      <span><span class="kr">더워요 / 추워요</span><small>暑い / 寒い</small></span>
+      <span><span class="kr">많아요 / 적어요</span><small>多い / 少ない</small></span>
+      <span><span class="kr">빨라요 / 느려요</span><small>速い / 遅い</small></span>
+      <span><span class="kr">쉬워요 / 어려워요</span><small>簡単 / 難しい</small></span>
+      <span><span class="kr">가요 / 와요</span><small>行く / 来る</small></span>
+      <span><span class="kr">열어요 / 닫아요</span><small>開ける / 閉める</small></span>
+    </div>
+    <p style="margin-top:14px"><b>コロケーション</b>（一緒に使う言葉の組み合わせ）で覚えると、文を作るときに迷いません。動詞だけではなく「名詞＋助詞＋動詞」の塊で。</p>
+    <ul class="phrases">
+      <li><span class="ko">밥을 먹어요.</span><span class="ja">ご飯を食べます</span></li>
+      <li><span class="ko">커피를 마셔요.</span><span class="ja">コーヒーを飲みます</span></li>
+      <li><span class="ko">사진을 찍어요.</span><span class="ja">写真を撮ります</span></li>
+      <li><span class="ko">음악을 들어요.</span><span class="ja">音楽を聞きます</span></li>
+      <li><span class="ko">학교에 가요.</span><span class="ja">学校に行きます</span></li>
+      <li><span class="ko">친구를 만나요.</span><span class="ja">友達に会います</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>最小対立ペアで耳を作る</h3>
+    <p>日本語にない音の区別は、<b>1音だけ違う単語のペア</b>を聞き比べると耳が育ちます。ドラマで単語が拾えるかどうかは、ここで決まります。</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>区別</th><th>ペア</th><th>意味</th></tr>
+      <tr><td>パッチムの「ン」3種</td><td><span class="kr">산 / 삼 / 상</span></td><td>山 / 三 / テーブル・賞</td></tr>
+      <tr><td><span class="kr">ㅓ</span> と <span class="kr">ㅗ</span></td><td><span class="kr">거기 / 고기</span></td><td>そこ / 肉</td></tr>
+      <tr><td><span class="kr">ㅡ</span> と <span class="kr">ㅜ</span></td><td><span class="kr">그 / 구</span></td><td>その / 九・区</td></tr>
+    </table></div>
+    <ol class="steps">
+      <li><div><b>聞いて、どちらか当てる</b><span>音声を聞いて、ペアのどちらを言ったか指さす。文字は見ない。</span></div></li>
+      <li><div><b>真似して言い分ける</b><span><span class="kr">산・삼・상</span> を舌先・唇・喉の奥と、口の形を意識して言い分ける。</span></div></li>
+      <li><div><b>文の中で聞く</b><span>「<span class="kr">고기가 맛있어요</span>（肉が美味しいです）」のように、文の中で拾えたら合格。</span></div></li>
+    </ol>
+    <div class="prompt" style="margin-top:14px"><p>最小対立ペアの聞き分け練習をして。산/삼/상、거기/고기 のどちらか1つを音声で言って、私が当てたら答えを教えて</p><button class="copy" type="button">コピー</button></div>
+  </div>
+
+
+  <div class="card" id="quiz">
+    <h3>聞き取りクイズ（耳のテスト）</h3>
+    <p>音を聞いて、正しい答えをタップしてください。何回でも聞き直せます。</p>
+
+    <p class="quiz-q" style="margin-top:18px">1. 値段の聞き取り（旅行で一番大事）</p>
+    <div class="quiz-row">
+      <button class="play-all" type="button" id="pricePlay">値段を聞く</button>
+      <span class="quiz-score" id="priceScore">スコア 0 / 0</span>
+    </div>
+    <div class="quiz-choices" id="priceChoices"></div>
+    <p class="quiz-feedback" id="priceFeedback">「値段を聞く」を押してスタート</p>
+    <div class="quiz-row"><button class="next-btn" type="button" id="priceNext" hidden>次の問題 →</button></div>
+
+    <p class="quiz-q" style="margin-top:22px">2. 最小対立ペアの聞き分け</p>
+    <div class="quiz-row">
+      <button class="play-all" type="button" id="pairPlay">単語を聞く</button>
+      <span class="quiz-score" id="pairScore">スコア 0 / 0</span>
+    </div>
+    <div class="quiz-choices" id="pairChoices"></div>
+    <p class="quiz-feedback" id="pairFeedback">「単語を聞く」を押してスタート</p>
+    <div class="quiz-row"><button class="next-btn" type="button" id="pairNext" hidden>次の問題 →</button></div>
+  </div>
+
+  <div class="card">
+    <h3>イメージと結ぶ・外来語の近道</h3>
+    <p>漢字語でない固有語は、<b>場面のイメージと一緒に</b>覚えます。語呂合わせを無理に作る必要はありません（間違った語源を覚えると後で邪魔になります）。自分の体験と結ぶのが一番強いです。</p>
+    <ul class="tight">
+      <li><span class="kr-lg">빨리</span>（早く）— 急いでいる場面を思い浮かべて、実際に速く「<span class="kr">빨리 빨리</span>」と唱える</li>
+      <li><span class="kr-lg">배고파요</span>（お腹が空きました）— 空腹のときに声に出す。食事の前に言う習慣をつける</li>
+      <li><span class="kr-lg">피곤해요</span>（疲れました）— 夜、寝る前に言う。あくびとセットで</li>
+      <li><span class="kr-lg">아파요</span>（痛いです）— 痛い場所を押さえながら言う</li>
+    </ul>
+    <p><b>外来語はそのまま使える近道</b>です。カタカナの感覚で読めて、旅行でもそのまま通じます。</p>
+    <div class="chips">
+      <span><span class="kr">커피</span><small>コーヒー</small></span>
+      <span><span class="kr">메뉴</span><small>メニュー</small></span>
+      <span><span class="kr">버스</span><small>バス</small></span>
+      <span><span class="kr">택시</span><small>タクシー</small></span>
+      <span><span class="kr">호텔</span><small>ホテル</small></span>
+      <span><span class="kr">카드</span><small>カード</small></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>書くのは最小限、声と打つことを優先</h3>
+    <ul class="tight">
+      <li><b>最初の数日だけ</b>、ハングルの形を覚えるために書く・指でなぞるのは有効です。読めるようになったら、書く練習は卒業してください。</li>
+      <li>その後は<b>声に出す＞打つ＞書く</b>の順。旅行とドラマに必要なのは、口と耳です。</li>
+      <li>スマホに韓国語キーボードを入れて、覚えた文を打ってみるのも良い復習になります。打てない文は、まだ塊になっていない文です。</li>
+      <li>書き取りの正確さ（<span class="kr">ㅐ</span> か <span class="kr">ㅔ</span> か等）は後回しで構いません。まず通じること、聞き取れることが先です。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>忘れる前提で設計する＋間違いノート</h3>
+    <p>忘れるのは失敗ではなく、脳の正常な働きです。だからこそ、<b>忘れかけた頃の復習</b>（上の間隔反復）が一番効きます。完璧主義は禁止。<b>7割言えたら次へ</b>進み、残りは復習で拾ってください。</p>
+    <p><b>間違いノート</b>は、会話練習や旅行シミュレーションで言えなかった文を集める場所です。1日最大5つまで。これが後で一番効く教材になります。</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>言いたかったこと</th><th>正しい文</th><th>場面</th></tr>
+      <tr><td>水ください（出てこなかった）</td><td><span class="kr">물 주세요.</span></td><td>食堂</td></tr>
+      <tr><td>高いですね</td><td><span class="kr">비싸네요.</span></td><td>買い物</td></tr>
+      <tr><td>もう一度言ってください</td><td><span class="kr">다시 한번 말해 주세요.</span></td><td>会話全般</td></tr>
+    </table></div>
+    <ul class="tight">
+      <li>書くのは「言いたかったこと・正しい文・場面」の3つだけ。文法の説明は書かない。</li>
+      <li>翌朝、ノートの日本語だけ見て韓国語を言えるかテストする（＝間隔反復の入口）。</li>
+      <li>ドラマで拾ったセリフも同じノートへ。場面ごと保存すると、思い出す手がかりになります（第7章）。</li>
+    </ul>
+    <div class="note good"><b>自分のフレーズ集が最重要教材</b>
+    テキストのフレーズより、自分が実際に言えなかった文の方が定着します。間違いノートが溜まってきたら、それがあなた専用の最強テキストです。</div>
+  </div>
+
+  <div class="card">
+    <h3>続けるコツ</h3>
+    <ul class="tight">
+      <li><b>毎日同じ時間に</b>やる。朝食後・通勤中など、既にある習慣にくっつけると忘れません。</li>
+      <li><b>小さく始める。</b>「60分やるぞ」より「まず復習5分」。始めてしまえば大抵続きます。</li>
+      <li><b>記録は数字で見る。</b>週1テスト（第6章）の「詰まった回数」が減っていれば、方法は合っています。気分で判断しない。</li>
+      <li><b>休む日は復習だけ5分。</b>ゼロの日を作らないことが、間隔反復を壊さないコツです。新規は休んで構いません。</li>
+      <li>独り言実況（第4章）を生活に入れると、机に向かわない日でも韓国語に触れられます。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sec-head"><span class="sec-num">6</span><h2>14日 → 90日 → 1年プラン</h2></div>
+  <p class="sec-sub">順番を固定するのが効率の正体です。ゼロのままドラマを流し見ても音はノイズのまま。先に「喋る骨格」を作ると、音が単語に分解されて聞こえ始めます。</p>
+
+  <div class="card">
+    <h3>最初の14日：旅行スプリント</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>日</th><th>内容</th></tr>
+      <tr><td><b>Day1</b></td><td>ハングル母音・子音＋生存5文（→ <a href="#lesson1">第8章 今日の第1課</a>）</td></tr>
+      <tr><td><b>Day2</b></td><td>パッチム＋音変化＋数字（値段の聞き取り開始）</td></tr>
+      <tr><td><b>Day3</b></td><td><span class="kr">이에요/예요</span>、<span class="kr">은/는</span>、自己紹介</td></tr>
+      <tr><td><b>Day4</b></td><td>ヘヨ体（現在）と核動詞15</td></tr>
+      <tr><td><b>Day5</b></td><td><span class="kr">을/를</span>、<span class="kr">에/에서</span>、注文フレーズ</td></tr>
+      <tr><td><b>Day6</b></td><td>過去 <span class="kr">-았/었어요</span>（昨日したこと）</td></tr>
+      <tr><td><b>Day7</b></td><td>復習＋旅行ロールプレイ（食堂編）</td></tr>
+      <tr><td><b>Day8</b></td><td><span class="kr">-고 싶어요</span>、<span class="kr">-(으)ㄹ 거예요</span>（希望と予定）</td></tr>
+      <tr><td><b>Day9</b></td><td><span class="kr">-아/어 주세요</span>（お願い）</td></tr>
+      <tr><td><b>Day10</b></td><td>疑問詞全部＋場所・移動フレーズ</td></tr>
+      <tr><td><b>Day11</b></td><td><span class="kr">안/못</span>（否定）、<span class="kr">있어요/없어요</span></td></tr>
+      <tr><td><b>Day12</b></td><td><span class="kr">-(으)ㄹ 수 있어요</span>、<span class="kr">-아/어야 해요</span></td></tr>
+      <tr><td><b>Day13</b></td><td>買い物・困ったときフレーズ総ざらい</td></tr>
+      <tr><td><b>Day14</b></td><td><b>卒業テスト</b>：食堂→買い物→道案内を通しでロールプレイ</td></tr>
+    </table></div>
+  </div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>各Dayは<b>7割できたら次へ</b>進んでください。完璧になるまで同じ日に留まるより、先に進んで復習で拾う方が定着します。休んだ日があってもDay1に戻らず、間違えた文の復習から再開すれば大丈夫です。</div>
+
+  <div class="card">
+    <h3>15〜30日：日常会話へ＋ドラマ解禁</h3>
+    <ul class="tight">
+      <li><span class="kr">-아/어서</span>（理由）、<span class="kr">-지만</span>、<span class="kr">-(으)면</span>、<span class="kr">-(으)ㄹ 때</span> を1日1つ</li>
+      <li>漢字語の音対応を意識して語彙を増やす（1日10語、必ず文の中で）</li>
+      <li>聞く素材を「学習用ゆっくり音声」から「ドラマシーン3周法」（第7章）へ切り替える</li>
+      <li>独り言ドリルを生活に固定。会話練習は週3回以上</li>
+    </ul>
+    <h3 style="margin-top:18px">31〜90日：ドラマ理解へ</h3>
+    <ul class="tight">
+      <li>新しい文法は週2つまで。残りは聞く量と喋る量に全振り</li>
+      <li>ドラマ1シーンを毎日3周。週1回、1話を通しで韓国語字幕で見る</li>
+      <li>言えなかった文を集めた「自分のフレーズ集」が最重要教材になる</li>
+      <li><b>90日目テスト</b>：初見のドラマシーンで大意が取れるか、5分フリートークが続くか</li>
+    </ul>
+    <h3 style="margin-top:18px">91日〜1年：量で押し切る</h3>
+    <ul class="tight">
+      <li>新しい文法はほぼ止める。ドラマ視聴量と会話量だけを増やす</li>
+      <li>文マイニングで語彙を数千語へ（ルールは第7章）</li>
+      <li>字幕を段階的に卒業：日本語字幕 → 韓国語字幕 → 同じ話を字幕なし → 初見字幕なし</li>
+      <li>旅行は実地で検証。詰まった表現を持ち帰って復習に入れる</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>週1テスト（伸びを数字で見る・日曜10分）</h3>
+    <ul class="tight">
+      <li><b>旅行</b>：食堂・買い物・道案内・ホテル・困ったときの5場面から1つを通しで演じて、詰まった回数を数える</li>
+      <li><b>ドラマ</b>：初見1分クリップで「誰が・何を・なぜ」を答えられるか</li>
+      <li><b>喋る</b>：30秒自己紹介を録音し、先週と比べる</li>
+    </ul>
+    <div class="note info"><b>判定ルール</b>詰まった回数が減り、初見クリップの正答が増えていれば方法は合っています。2週間数字が動かなければ、量を増やす前に配分を変えてください。</div>
+  </div>
+</section>
+
+<section id="drama">
+  <div class="sec-head"><span class="sec-num">7</span><h2>ドラマ攻略：シーン6ステップ</h2></div>
+  <p class="sec-sub">題材は<b>現代の日常ドラマ一択</b>（時代劇・医療・法廷は専門語彙が多すぎる）。同じ作品を続けるほど単語が繰り返されて定着します。開始は15日目から。</p>
+
+  <div class="card">
+    <ol class="steps">
+      <li><div><b>日本語字幕で大意を掴む</b><span>2〜3分のシーンを1つ選ぶ。まず「何が起きているか」だけ分かればOK。</span></div></li>
+      <li><div><b>韓国語字幕で音と文字を一致させる</b><span>字幕を目で追いながら聞く。音が単語に分解される瞬間がここ。</span></div></li>
+      <li><div><b>知らない単語は最大3〜5つだけ調べる</b><span>全部調べると続かない。繰り返し出てくる単語を優先。</span></div></li>
+      <li><div><b>字幕なしで聞く</b><span>同じシーンをもう一度。今度は耳だけで追う。</span></div></li>
+      <li><div><b>1行だけシャドーイング</b><span>気に入ったセリフ1行を、口が回るまで2〜3回重ねる。</span></div></li>
+      <li><div><b>翌日、字幕なしで見直す</b><span>これが間隔復習になる。聞き取れたら次のシーンへ。</span></div></li>
+    </ol>
+  </div>
+
+  <div class="note warn"><b>반말（タメ口）に注意</b>
+  ドラマのセリフは友達・恋人同士の<span class="kr">반말</span>（〜<span class="kr">해</span>、〜<span class="kr">야</span> など）が大量に出ます。聞き取りには必須ですが、旅行で店員さんにそのまま使うと失礼になります。<b>聞くのは<span class="kr">반말</span>、喋るのはヘヨ体</b>と分けてください。</div>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>セリフを拾うのは<b>知らない単語が1つだけの文</b>に絞り、単語だけでなく<b>場面ごと</b>保存します。「誰が・どんな顔で言ったか」と一緒に覚えた文は、単語帳の単語よりずっと長く残ります。</div>
+
+  <div class="card">
+    <h3>字幕の卒業順序</h3>
+    <p class="big" style="text-align:center">日本語字幕 → 韓国語字幕 → 字幕なし（同じ話の見直し）→ 初見字幕なし</p>
+    <h3 style="margin-top:16px">文マイニングのルール</h3>
+    <ul class="tight">
+      <li>拾うのは<b>知らない単語が1つだけ</b>の文。それ以外は捨てる（2つ以上はまだ早い）</li>
+      <li>文ごと保存して、翌日・3日後・1週間後に見ずに言えるかテスト</li>
+      <li>自分の生活で使いそうな文を優先。使わない文は定着しない</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lesson1">
+  <div class="sec-head"><span class="sec-num">8</span><h2>今日の第1課（35分）</h2></div>
+  <p class="sec-sub">ここだけやれば今日は合格です。答えはタップで開きます。<b>先に声に出してから</b>開いてください（思い出す練習が暗記に勝ちます）。</p>
+
+  <div class="point"><span class="pt">覚え方ポイント</span>答えは<b>開く前に必ず声に出して</b>ください。間違えても構いません。「思い出そうとして間違えた文」ほど記憶に残るので、タップは答え合わせ専用です。</div>
+
+  <div class="card">
+    <h3>Step 1　ハングルを読む（15分）</h3>
+    <p>第1章の母音10・子音14の表を声に出してから、下の6つを読んでみてください。</p>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">가나다라</span><span class="tap">答えを見る</span><span class="a">カナダラ（子音＋母音の基本形）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">학교</span><span class="tap">答えを見る</span><span class="a">ハッキョ ＝ 学校（漢字語）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">물</span><span class="tap">答えを見る</span><span class="a">ムル ＝ 水（パッチム ㄹ）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">밥</span><span class="tap">答えを見る</span><span class="a">パプ ＝ ご飯（パッチム ㅂ）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">친구</span><span class="tap">答えを見る</span><span class="a">チング ＝ 友達</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">감사합니다</span><span class="tap">答えを見る</span><span class="a">カムサハムニダ ＝ ありがとうございます（鼻音化で [감사함니다]）</span></button>
+  </div>
+
+  <div class="card">
+    <h3>Step 2　生存5文を口に入れる（10分）</h3>
+    <p>各5回、声に出して。カタカナ補助は<b>今日だけ</b>です。明日からはハングルだけ見てください。</p>
+    <ul class="phrases">
+      <li><span class="ko">안녕하세요.</span><span class="ja">アンニョンハセヨ（こんにちは）</span></li>
+      <li><span class="ko">감사합니다.</span><span class="ja">カムサハムニダ（ありがとうございます）</span></li>
+      <li><span class="ko">저기요.</span><span class="ja">チョギヨ（すみません、呼びかけ）</span></li>
+      <li><span class="ko">이거 주세요.</span><span class="ja">イゴ ジュセヨ（これください）</span></li>
+      <li><span class="ko">얼마예요?</span><span class="ja">オルマエヨ（いくらですか）</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Step 3　差し替えドリル（10分）</h3>
+    <p>型は2つだけ。単語をタップして文を作り、声に出してください。</p>
+
+    <p class="big" style="margin-top:16px">型A：私は___です</p>
+    <div class="drill-out" id="outA">저는 ___이에요.</div>
+    <p class="drill-ja" id="jaA">単語を選んでください</p>
+    <div class="pick" id="pickA">
+      <button type="button" data-ko="저는 학생이에요." data-ja="私は学生です">학생<small>学生</small></button>
+      <button type="button" data-ko="저는 일본 사람이에요." data-ja="私は日本人です">일본 사람<small>日本人</small></button>
+      <button type="button" data-ko="저는 회사원이에요." data-ja="私は会社員です">회사원<small>会社員</small></button>
+      <button type="button" data-ko="저는 친구예요." data-ja="私は友達です（パッチムなし→예요）">친구<small>友達</small></button>
+    </div>
+    <p><small>パッチムあり→<span class="kr">이에요</span>、なし→<span class="kr">예요</span>。上の4つで違いを確認してください。</small></p>
+
+    <p class="big" style="margin-top:22px">型B：___ください</p>
+    <div class="drill-out" id="outB">___ 주세요.</div>
+    <p class="drill-ja" id="jaB">単語を選んでください</p>
+    <div class="pick" id="pickB">
+      <button type="button" data-ko="물 주세요." data-ja="水ください">물<small>水</small></button>
+      <button type="button" data-ko="메뉴 주세요." data-ja="メニューください">메뉴<small>メニュー</small></button>
+      <button type="button" data-ko="맥주 주세요." data-ja="ビールください">맥주<small>ビール</small></button>
+      <button type="button" data-ko="커피 주세요." data-ja="コーヒーください">커피<small>コーヒー</small></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>今日の合格ライン</h3>
+    <p>できたらタップしてチェック。進捗はこの端末に保存され、次に開いたときも残ります。</p>
+    <div class="selfcheck" id="checks">
+      <button type="button">知らない単語をゆっくり読める</button>
+      <button type="button">生存5文を何も見ずに言える</button>
+      <button type="button">差し替え8文を声に出せる</button>
+    </div>
+    <p id="checkMsg" style="margin-top:14px;font-weight:700"></p>
+    <div class="note good"><b>終わったら</b>
+    チャットで「第1課終わった」と送るか、Step 1の読みを音声で送ってください。発音をチェックして、Day2（パッチム＋数字）を出します。</div>
+  </div>
+</section>
+
+<footer>
+  <p><b>出典・参考にした方法</b></p>
+  <ul class="tight">
+    <li>米国国務省 Foreign Service Institute（FSI）の言語習得時間の目安（韓国語は英語話者にとって最も難しい区分、約2,200時間）</li>
+    <li>Paul Nation「Four Strands」— インプット／アウトプット／言語学習／流暢さ訓練のバランス</li>
+    <li>Stephen Krashen のインプット仮説（i+1：少しだけ上の理解できる入力）</li>
+    <li>Merrill Swain のアウトプット仮説（喋って詰まることが学習を駆動する）</li>
+    <li>間隔反復（SRS）と検索練習（retrieval practice）に関する学習科学の研究</li>
+    <li>AJATT／Refold の文マイニングと没入学習（ただし本テキストは旅行目標のため初日から発話）</li>
+    <li>日本語話者向け韓国語学習法（漢字語の音対応・助詞・語順の活用）</li>
+    <li>ドラマを使った聞き取り学習法（シーン反復・字幕の段階的卒業・シャドーイング）</li>
+  </ul>
+  <p>到達点の期間は1日60分を毎日続けた場合の目安で、個人差があります。</p>
+</footer>
+
+<div class="bottombar">
+  <div class="inner">
+    <div class="player" aria-label="音声プレイヤー">
+      <span class="status" id="playerStatus">韓国語をタップすると再生されます</span>
+      <div class="seg" role="group" aria-label="再生速度">
+        <button type="button" id="rateSlow" aria-pressed="false">ゆっくり</button>
+        <button type="button" id="rateNormal" aria-pressed="true">普通</button>
+      </div>
+      <button type="button" class="pbtn" id="repeatBtn" disabled>繰り返し</button>
+      <button type="button" class="pbtn" id="stopBtn">停止</button>
+    </div>
+    <nav class="tabs" aria-label="メインナビゲーション">
+      <a href="#top" data-sec="top"><span class="ic">⌂</span>ホーム</a>
+      <a href="#hangul" data-sec="hangul"><span class="ic">가</span>ハングル</a>
+      <a href="#core" data-sec="core"><span class="ic">문</span>文型</a>
+      <a href="#phrases" data-sec="phrases"><span class="ic">말</span>フレーズ</a>
+      <a href="#memory" data-sec="memory"><span class="ic">覚</span>コツ</a>
+      <a href="#drama" data-sec="drama"><span class="ic">▶</span>ドラマ</a>
+      <a href="#lesson1" data-sec="lesson1"><span class="ic">1</span>第1課</a>
+    </nav>
+  </div>
+</div>
+
+</div>
+<script>
+(function(){
+  // tap-to-reveal answers
+  var reveals = document.querySelectorAll('.reveal');
+  reveals.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.querySelector('.tap').textContent = open ? '閉じる' : '答えを見る';
+    });
+  });
+
+  // substitution drills
+  function drill(pickId, outId, jaId){
+    var pick = document.getElementById(pickId);
+    var out = document.getElementById(outId);
+    var ja = document.getElementById(jaId);
+    pick.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        pick.querySelectorAll('button').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel');
+        out.textContent = b.getAttribute('data-ko');
+        ja.textContent = b.getAttribute('data-ja') + '　— 声に出して言ってみよう';
+      });
+    });
+  }
+  drill('pickA','outA','jaA');
+  drill('pickB','outB','jaB');
+
+  // copy practice prompts
+  document.querySelectorAll('.prompt').forEach(function(box){
+    var btn = box.querySelector('.copy');
+    var text = box.querySelector('p').textContent;
+    btn.addEventListener('click', function(){
+      function done(){ btn.textContent = 'コピー済み'; setTimeout(function(){ btn.textContent = 'コピー'; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+
+  // self-check (in-memory only)
+  var checks = document.querySelectorAll('#checks button');
+  var msg = document.getElementById('checkMsg');
+  checks.forEach(function(b){
+    b.addEventListener('click', function(){
+      b.classList.toggle('done');
+      b.textContent = (b.classList.contains('done') ? '✓ ' : '') + b.textContent.replace(/^✓ /, '');
+      var n = document.querySelectorAll('#checks button.done').length;
+      msg.textContent = n === checks.length
+        ? '合格！今日はここまで。チャットで「第1課終わった」と送ってください。'
+        : 'あと ' + (checks.length - n) + ' つ。声に出してからチェックしよう。';
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+  var statusEl = document.getElementById('playerStatus');
+  var repeatBtn = document.getElementById('repeatBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var rateSlow = document.getElementById('rateSlow');
+  var rateNormal = document.getElementById('rateNormal');
+  var voiceNote = document.getElementById('voiceNote');
+  var hasTTS = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+  var rate = 0.95, koVoice = null, lastText = '', lastEl = null, seqToken = 0;
+
+  function setStatus(t){ if (statusEl) statusEl.textContent = t; }
+
+  /* ---- voice selection ---- */
+  function pickVoice(){
+    if (!hasTTS) return;
+    var vs = window.speechSynthesis.getVoices() || [];
+    koVoice = null;
+    for (var i=0;i<vs.length;i++){
+      var lang = (vs[i].lang || '').toLowerCase().replace('_','-');
+      if (lang === 'ko-kr'){ koVoice = vs[i]; break; }
+      if (!koVoice && lang.indexOf('ko') === 0) koVoice = vs[i];
+    }
+    if (voiceNote){
+      if (koVoice){ voiceNote.textContent = ''; }
+      else if (vs.length){
+        voiceNote.textContent = ' ※この端末に韓国語の声が見つかりません。発音が正しく再生されない場合は、iPhoneは「設定 → アクセシビリティ → 読み上げコンテンツ → 声」から韓国語を追加してください。';
+      }
+    }
+  }
+  if (hasTTS){
+    pickVoice();
+    if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', pickVoice);
+    setTimeout(pickVoice, 600);
+  } else {
+    if (voiceNote) voiceNote.textContent = ' ※このブラウザは音声読み上げに対応していません。';
+    setStatus('音声読み上げ非対応のブラウザです');
+  }
+
+  /* ---- text cleanup: jamo -> syllable, placeholders/slashes ---- */
+  var JAMO = {'ㅏ':'아','ㅓ':'어','ㅗ':'오','ㅜ':'우','ㅡ':'으','ㅣ':'이','ㅐ':'애','ㅔ':'에',
+    'ㅑ':'야','ㅕ':'여','ㅛ':'요','ㅠ':'유','ㅘ':'와','ㅝ':'워','ㅚ':'외','ㅟ':'위','ㅢ':'의',
+    'ㄱ':'가','ㄴ':'나','ㄷ':'다','ㄹ':'라','ㅁ':'마','ㅂ':'바','ㅅ':'사','ㅇ':'아','ㅈ':'자',
+    'ㅊ':'차','ㅋ':'카','ㅌ':'타','ㅍ':'파','ㅎ':'하','ㄲ':'까','ㄸ':'따','ㅃ':'빠','ㅆ':'싸','ㅉ':'짜'};
+  function clean(text){
+    var t = (text || '').trim();
+    if (JAMO[t]) return JAMO[t];
+    t = t.replace(/___/g, ' ').replace(/\//g, ', ').replace(/^-+/, '')
+         .replace(/\[|\]/g, '').replace(/\s+/g, ' ').trim();
+    // split glued jamo lists like "ㄱㄷㅂ" or "ㄴㅁ" into syllables
+    if (/^[ㄱ-ㅎㅏ-ㅣ]+$/.test(t) && t.length > 1){
+      t = t.split('').map(function(c){ return JAMO[c] || c; }).join(', ');
+    }
+    return t;
+  }
+  function hasKorean(t){ return /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(t || ''); }
+
+  /* ---- core speak ---- */
+  function highlight(el, on){
+    document.querySelectorAll('.speaking').forEach(function(x){ x.classList.remove('speaking'); });
+    if (on && el && el.classList) el.classList.add('speaking');
+  }
+  function utter(text, el, done){
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    if (koVoice) u.voice = koVoice;
+    u.rate = rate; u.pitch = 1;
+    u.onstart = function(){ highlight(el, true); setStatus('再生中：' + text); };
+    u.onend = function(){ highlight(null, false); if (done) done(); };
+    u.onerror = function(){ highlight(null, false); if (done) done(); };
+    window.speechSynthesis.speak(u);
+  }
+  function speak(text, el){
+    var t = clean(text);
+    if (!t || !hasKorean(t)) return;
+    if (!hasTTS){ setStatus('音声読み上げ非対応のブラウザです'); return; }
+    seqToken++;
+    window.speechSynthesis.cancel();
+    lastText = t; lastEl = el || null;
+    if (repeatBtn) repeatBtn.disabled = false;
+    // small delay so cancel() does not swallow the new utterance (Chrome quirk)
+    setTimeout(function(){ utter(t, el, function(){ setStatus('再生終了：' + t); }); }, 60);
+  }
+  function speakSeq(items){
+    if (!hasTTS || !items.length) return;
+    var token = ++seqToken;
+    window.speechSynthesis.cancel();
+    var i = 0;
+    function next(){
+      if (token !== seqToken) return;
+      if (i >= items.length){ setStatus('連続再生が終わりました'); highlight(null,false); return; }
+      var it = items[i++];
+      lastText = it.text; lastEl = it.el;
+      if (repeatBtn) repeatBtn.disabled = false;
+      utter(it.text, it.el, function(){
+        if (token !== seqToken) return;
+        setTimeout(next, 700);
+      });
+    }
+    setTimeout(next, 60);
+  }
+
+  /* ---- player controls ---- */
+  function setRate(r, slow){
+    rate = r;
+    rateSlow.setAttribute('aria-pressed', slow ? 'true' : 'false');
+    rateNormal.setAttribute('aria-pressed', slow ? 'false' : 'true');
+    setStatus(slow ? '速度：ゆっくり' : '速度：普通');
+  }
+  rateSlow.addEventListener('click', function(){ setRate(0.72, true); });
+  rateNormal.addEventListener('click', function(){ setRate(0.95, false); });
+  repeatBtn.addEventListener('click', function(){ if (lastText) speak(lastText, lastEl); });
+  stopBtn.addEventListener('click', function(){
+    seqToken++;
+    if (hasTTS) window.speechSynthesis.cancel();
+    highlight(null, false);
+    setStatus('停止しました');
+  });
+
+  /* ---- speaker buttons ---- */
+  function makeBtn(text, el, small, label){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'speak-btn' + (small ? ' small' : '');
+    b.innerHTML = SPEAKER + (label ? '<span>' + label + '</span>' : '');
+    b.setAttribute('aria-label', '「' + clean(text) + '」を再生');
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); speak(text, el); });
+    return b;
+  }
+  // hangul cells: speak example syllable
+  document.querySelectorAll('.cell').forEach(function(cell){
+    var ch = cell.querySelector('.ch');
+    if (!ch) return;
+    cell.appendChild(makeBtn(ch.textContent, cell, true));
+  });
+  // phrase lists + play-all (shadowing)
+  document.querySelectorAll('.phrases').forEach(function(ul){
+    var items = [];
+    ul.querySelectorAll('li').forEach(function(li){
+      var ko = li.querySelector('.ko');
+      if (!ko) return;
+      ko.classList.add('speakable');
+      li.appendChild(makeBtn(ko.textContent, li, false));
+      items.push({ text: clean(ko.textContent), el: li });
+    });
+    if (items.length > 1){
+      var all = document.createElement('button');
+      all.type = 'button'; all.className = 'play-all';
+      all.innerHTML = SPEAKER + '<span>このリストを連続再生（シャドーイング）</span>';
+      all.addEventListener('click', function(){ speakSeq(items); });
+      ul.parentNode.insertBefore(all, ul);
+    }
+  });
+  // chips (core verbs/adjectives, hanja, loanwords, pairs)
+  document.querySelectorAll('.chips > span').forEach(function(chip){
+    var kr = chip.querySelector('.kr');
+    if (!kr || !hasKorean(kr.textContent)) return;
+    chip.appendChild(makeBtn(kr.textContent, chip, true));
+  });
+  // tables (batchim examples, core patterns, hanja table, pairs)
+  document.querySelectorAll('.tbl td .kr').forEach(function(kr){
+    if (!hasKorean(kr.textContent)) return;
+    kr.parentNode.insertBefore(makeBtn(kr.textContent, kr, true), kr.nextSibling);
+  });
+  // lesson-1 reveal items: play button after the reveal card
+  document.querySelectorAll('.reveal .q').forEach(function(q){
+    if (!hasKorean(q.textContent)) return;
+    var card = q.closest('.reveal');
+    var wrap = document.createElement('div');
+    wrap.className = 'drill-play';
+    wrap.style.justifyContent = 'flex-start';
+    wrap.appendChild(makeBtn(q.textContent, q, false, '聞く'));
+    card.parentNode.insertBefore(wrap, card.nextSibling);
+  });
+  // substitution drill results
+  [['outA','pickA'], ['outB','pickB']].forEach(function(pair){
+    var out = document.getElementById(pair[0]);
+    var pick = document.getElementById(pair[1]);
+    if (!out || !pick) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'drill-play';
+    var btn = makeBtn('문장', out, false, '文を聞く');
+    btn.setAttribute('aria-label', '作った文を再生');
+    btn.addEventListener('click', function(){ /* handled below with current text */ });
+    // replace handler: speak whatever the drill currently shows
+    btn.onclick = function(){ speak(out.textContent, out); };
+    wrap.appendChild(btn);
+    out.parentNode.insertBefore(wrap, out.nextSibling);
+    // tapping a word also speaks the completed sentence
+    pick.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var ko = b.getAttribute('data-ko');
+        if (ko) speak(ko, out);
+      });
+    });
+  });
+  // tap-to-speak on inline Korean
+  document.querySelectorAll('.kr, .kr-lg').forEach(function(el){
+    if (el.closest('button') || el.closest('a') || el.closest('nav')) return;
+    if (!hasKorean(el.textContent)) return;
+    el.classList.add('speakable');
+    el.setAttribute('title', 'タップで再生');
+    el.addEventListener('click', function(){ speak(el.textContent, el); });
+  });
+
+  /* ---- listening quiz: prices ---- */
+  var DIGITS = ['','일','이','삼','사','오','육','칠','팔','구'];
+  function numKo(n){
+    var parts = [];
+    var man = Math.floor(n/10000), rem = n%10000;
+    var places = [[1000,'천'],[100,'백'],[10,'십']];
+    if (man) parts.push((man>1?DIGITS[man]:'') + '만');
+    places.forEach(function(pl){
+      var d = Math.floor(rem/pl[0]); rem = rem%pl[0];
+      if (d) parts.push((d>1?DIGITS[d]:'') + pl[1]);
+    });
+    if (rem) parts.push(DIGITS[rem]);
+    return parts.join(' ') || '영';
+  }
+  function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+  var PRICES = [1000,3000,5000,8000,10000,12000,15000,20000,25000,30000,45000,50000,70000,98000];
+  var price = { answer:0, score:0, total:0, locked:false };
+  var priceChoices = document.getElementById('priceChoices');
+  var priceFeedback = document.getElementById('priceFeedback');
+  var priceScore = document.getElementById('priceScore');
+  var priceNext = document.getElementById('priceNext');
+  function newPrice(play){
+    price.answer = PRICES[Math.floor(Math.random()*PRICES.length)];
+    price.locked = false;
+    var opts = [price.answer];
+    [1000,-1000,5000,-5000,10000,-10000,2000,-2000].forEach(function(d){
+      var v = price.answer + d;
+      if (opts.length < 4 && v > 0 && opts.indexOf(v) < 0 && Math.random() < 0.75) opts.push(v);
+    });
+    while (opts.length < 4){
+      var v2 = PRICES[Math.floor(Math.random()*PRICES.length)];
+      if (opts.indexOf(v2) < 0) opts.push(v2);
+    }
+    shuffle(opts);
+    priceChoices.innerHTML = '';
+    opts.forEach(function(v){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = v.toLocaleString('ja-JP') + 'ウォン';
+      b.addEventListener('click', function(){
+        if (price.locked) return;
+        price.locked = true; price.total++;
+        var ok = (v === price.answer);
+        if (ok){ price.score++; b.classList.add('correct'); }
+        else {
+          b.classList.add('wrong');
+          priceChoices.querySelectorAll('button').forEach(function(x){
+            if (x.textContent === price.answer.toLocaleString('ja-JP') + 'ウォン') x.classList.add('correct');
+          });
+        }
+        priceScore.textContent = 'スコア ' + price.score + ' / ' + price.total;
+        priceFeedback.textContent = (ok ? '正解！ ' : '惜しい。') +
+          numKo(price.answer) + ' 원 ＝ ' + price.answer.toLocaleString('ja-JP') + 'ウォン';
+        priceNext.hidden = false;
+      });
+      priceChoices.appendChild(b);
+    });
+    priceFeedback.textContent = 'いくらと言いましたか？';
+    priceNext.hidden = true;
+    if (play) speak(numKo(price.answer) + ' 원', null);
+  }
+  document.getElementById('pricePlay').addEventListener('click', function(){
+    if (!price.answer || price.locked) newPrice(true);
+    else speak(numKo(price.answer) + ' 원', null);
+  });
+  priceNext.addEventListener('click', function(){ newPrice(true); });
+
+  /* ---- listening quiz: minimal pairs ---- */
+  var PAIRS = [
+    [{ko:'산',ja:'山'},{ko:'삼',ja:'三'},{ko:'상',ja:'テーブル・賞'}],
+    [{ko:'거기',ja:'そこ'},{ko:'고기',ja:'肉'}],
+    [{ko:'그',ja:'その'},{ko:'구',ja:'九・区'}],
+    [{ko:'달',ja:'月'},{ko:'딸',ja:'娘'}]
+  ];
+  var pair = { answer:null, score:0, total:0, locked:false };
+  var pairChoices = document.getElementById('pairChoices');
+  var pairFeedback = document.getElementById('pairFeedback');
+  var pairScore = document.getElementById('pairScore');
+  var pairNext = document.getElementById('pairNext');
+  function newPair(play){
+    var set = PAIRS[Math.floor(Math.random()*PAIRS.length)];
+    pair.answer = set[Math.floor(Math.random()*set.length)];
+    pair.locked = false;
+    pairChoices.innerHTML = '';
+    shuffle(set.slice()).forEach(function(item){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="kr">' + item.ko + '</span>';
+      b.addEventListener('click', function(){
+        if (pair.locked) return;
+        pair.locked = true; pair.total++;
+        var ok = (item.ko === pair.answer.ko);
+        if (ok){ pair.score++; b.classList.add('correct'); }
+        else {
+          b.classList.add('wrong');
+          pairChoices.querySelectorAll('button').forEach(function(x){
+            if (x.textContent.trim() === pair.answer.ko) x.classList.add('correct');
+          });
+        }
+        pairScore.textContent = 'スコア ' + pair.score + ' / ' + pair.total;
+        pairFeedback.textContent = (ok ? '正解！ ' : '惜しい。') +
+          pair.answer.ko + ' ＝ ' + pair.answer.ja;
+        pairNext.hidden = false;
+      });
+      pairChoices.appendChild(b);
+    });
+    pairFeedback.textContent = 'どの単語と言いましたか？';
+    pairNext.hidden = true;
+    if (play) speak(pair.answer.ko, null);
+  }
+  document.getElementById('pairPlay').addEventListener('click', function(){
+    if (!pair.answer || pair.locked) newPair(true);
+    else speak(pair.answer.ko, null);
+  });
+  pairNext.addEventListener('click', function(){ newPair(true); });
+
+  /* ---- progress (localStorage) ---- */
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem('korean-progress-v1') || '{}'); } catch(e){ store = {}; }
+  function save(){
+    try { localStorage.setItem('korean-progress-v1', JSON.stringify(store)); } catch(e){}
+  }
+  // 14-day plan checkboxes + progress bar
+  var planCard = document.querySelector('#plan .card');
+  var planTable = planCard ? planCard.querySelector('.tbl') : null;
+  if (planTable){
+    var wrap = document.createElement('div');
+    wrap.className = 'progress-wrap';
+    wrap.innerHTML = '<div class="progress-label" id="planProgressLabel">14日プラン進捗 0 / 14</div>' +
+      '<div class="progress-bar"><div class="progress-fill" id="planProgressFill"></div></div>';
+    planTable.parentNode.insertBefore(wrap, planTable);
+    var rows = planTable.querySelectorAll('tr');
+    var boxes = [];
+    rows.forEach(function(row, idx){
+      if (idx === 0){
+        var th = document.createElement('th'); th.textContent = '完了';
+        row.insertBefore(th, row.firstChild); return;
+      }
+      var key = 'day' + idx;
+      var td = document.createElement('td');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.className = 'prog';
+      cb.checked = !!store[key];
+      cb.setAttribute('aria-label', 'Day' + idx + ' 完了');
+      cb.addEventListener('change', function(){
+        store[key] = cb.checked; save(); updatePlan();
+      });
+      td.appendChild(cb);
+      row.insertBefore(td, row.firstChild);
+      boxes.push(cb);
+    });
+    function updatePlan(){
+      var n = boxes.filter(function(b){ return b.checked; }).length;
+      document.getElementById('planProgressLabel').textContent =
+        '14日プラン進捗 ' + n + ' / ' + boxes.length + (n === boxes.length ? '　卒業テスト合格おめでとう！' : '');
+      document.getElementById('planProgressFill').style.width = (boxes.length ? (n/boxes.length*100) : 0) + '%';
+    }
+    updatePlan();
+  }
+  // lesson-1 step checkboxes
+  document.querySelectorAll('#lesson1 .card').forEach(function(card, idx){
+    var h = card.querySelector('h3');
+    if (!h || h.textContent.indexOf('Step') !== 0) return;
+    var key = 'lesson-step' + idx;
+    var label = document.createElement('label');
+    label.className = 'step-check';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'prog'; cb.checked = !!store[key];
+    cb.addEventListener('change', function(){ store[key] = cb.checked; save(); });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode('このステップ完了'));
+    card.appendChild(label);
+  });
+  // persist existing self-check buttons
+  var checkBtns = document.querySelectorAll('#checks button');
+  checkBtns.forEach(function(b, idx){
+    var key = 'lesson-check' + idx;
+    if (store[key] && !b.classList.contains('done')){
+      b.classList.add('done');
+      b.textContent = '✓ ' + b.textContent.replace(/^✓ /, '');
+    }
+    b.addEventListener('click', function(){
+      store[key] = b.classList.contains('done'); save();
+    });
+  });
+  if (checkBtns.length){
+    var doneN = document.querySelectorAll('#checks button.done').length;
+    var msg = document.getElementById('checkMsg');
+    if (msg && doneN) msg.textContent = doneN === checkBtns.length
+      ? '合格！今日はここまで。チャットで「第1課終わった」と送ってください。'
+      : 'あと ' + (checkBtns.length - doneN) + ' つ。声に出してからチェックしよう。';
+  }
+
+  /* ---- bottom tab active state ---- */
+  var tabs = document.querySelectorAll('nav.tabs a');
+  var byId = {};
+  tabs.forEach(function(a){ byId[a.getAttribute('data-sec')] = a; });
+  if ('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && byId[en.target.id]){
+          tabs.forEach(function(a){ a.classList.remove('active'); });
+          byId[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ['top','hangul','core','phrases','memory','drama','lesson1'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
