@@ -263,29 +263,333 @@ nav.tabs a.active{color:var(--blue);background:var(--blue-soft)}
 footer{margin-top:56px;color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
 footer li{margin-bottom:4px}
 </style>
+<style>
+/* day-based layout */
+[hidden]{display:none!important}
+.next-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--red);
+  color:#fff;border-radius:18px;padding:18px 20px;margin-top:20px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){.next-banner{color:#1a0d11}}
+.next-banner .nb-label{font-size:13px;font-weight:900;letter-spacing:.06em;opacity:.85}
+.next-banner .nb-main{font-size:clamp(20px,5vw,27px);font-weight:900;line-height:1.3;flex:1;min-width:200px}
+.next-banner a{background:#fff;color:var(--red);text-decoration:none;font-weight:900;
+  padding:12px 22px;border-radius:999px;font-size:16px}
+@media (prefers-color-scheme: dark){.next-banner a{background:#1a0d11;color:#ff8fa0}}
+.hero.compact{padding:26px 0 4px}
+.hero.compact h1{font-size:clamp(26px,6vw,38px)}
+.read-first{display:grid;gap:12px;margin:14px 0 6px}
+@media(min-width:700px){.read-first{grid-template-columns:1fr 1fr}}
+.read-first .rf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.read-first h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.read-first p,.read-first li{font-size:15px}
+.read-first ul{margin:4px 0;padding-left:1.2em}
+.day-grid{display:grid;gap:10px;margin:14px 0 8px}
+@media(min-width:700px){.day-grid{grid-template-columns:1fr 1fr}}
+.day-card{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);
+  border-radius:16px;padding:15px 17px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.day-card .dn{flex:0 0 auto;width:58px;height:58px;border-radius:14px;background:var(--blue-soft);
+  color:var(--blue);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.day-card .dn small{font-size:10.5px;letter-spacing:.08em}
+.day-card .dn b{font-size:23px}
+.day-card .dt{flex:1;min-width:0}
+.day-card .dt b{display:block;font-size:16.5px;line-height:1.45}
+.day-card .dt span{color:var(--sub);font-size:13.5px}
+.day-card .dst{flex:0 0 auto;font-size:12.5px;font-weight:900;border-radius:999px;padding:4px 11px;
+  background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+.day-card.is-next{border-color:var(--red)}
+.day-card.is-next .dn{background:var(--red);color:#fff}
+@media (prefers-color-scheme: dark){.day-card.is-next .dn{color:#1a0d11}}
+.day-card.is-next .dst{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.day-card.is-done .dn{background:var(--green-soft);color:var(--green)}
+.day-card.is-done .dst{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.after-card{display:block;background:var(--card);border:1.5px dashed var(--line);border-radius:16px;
+  padding:18px 20px;text-decoration:none;color:var(--ink);margin-top:26px}
+.after-card b{font-size:18px;display:block}
+.after-card span{color:var(--sub);font-size:14.5px}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:900;
+  color:var(--blue);text-decoration:none;font-size:15.5px;min-height:40px}
+.day-head{margin:6px 0 4px}
+.day-head .day-badge{display:inline-block;background:var(--red);color:#fff;font-weight:900;
+  border-radius:9px;padding:3px 13px;font-size:14px;letter-spacing:.05em}
+@media (prefers-color-scheme: dark){.day-head .day-badge{color:#1a0d11}}
+.day-head h2{font-size:clamp(24px,6vw,32px);font-weight:900;margin:10px 0 4px}
+.day-head .day-meta{color:var(--sub);font-size:15px}
+.today-list{list-style:none;margin:10px 0 4px;padding:0}
+.today-list li{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.today-list li:last-child{border-bottom:none}
+.today-list .box{flex:0 0 24px;height:24px;border:2px solid var(--blue);border-radius:7px;margin-top:3px}
+.day-nav{display:flex;gap:10px;margin:26px 0 6px}
+.day-nav a{flex:1;text-align:center;text-decoration:none;font-weight:900;border-radius:14px;
+  padding:14px 10px;font-size:15.5px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.day-nav a.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (prefers-color-scheme: dark){.day-nav a.primary{color:#0c101d}}
+.day-done-wrap{display:flex;align-items:center;gap:12px;background:var(--green-soft);
+  border:1.5px solid var(--green);border-radius:16px;padding:16px 18px;margin-top:22px;
+  font-weight:900;font-size:17px;cursor:pointer}
+.view-head{margin-top:8px}
+.view-head h2{font-size:clamp(24px,6vw,32px);font-weight:900}
+</style>
+
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero" id="top">
-  <span class="badge">完全ゼロ専用 ・ 旅行＋ドラマ字幕なし</span>
-  <h1>韓国語マスター<br><span class="kr">한국어</span> 最強テキスト</h1>
-  <p class="lead">触れたことがなくても大丈夫。日本語話者だけが使える近道を全部使い、効かない勉強を全部捨てた、最短ルートの1冊です。読むだけでは伸びません。<b>声に出す・見ずに思い出す</b>を前提に作ってあります。</p>
-  <div class="goals">
-    <span>目標1：旅行で喋れる</span>
-    <span>目標2：ドラマを字幕なしで</span>
-    <span>1日60分（30分版あり）</span>
+<div class="view" id="view-home">
+  <div class="next-banner">
+    <div><div class="nb-label">次にやること</div><div class="nb-main" id="nextMain">DAY1 から始めましょう</div></div>
+    <a href="#day1" id="nextLink">DAY1を開く →</a>
   </div>
-  <a class="cta" href="#lesson1">今日の第1課から始める →</a>
-  <a class="cta2" href="#method">まず方法を知る</a>
-  <div class="audio-intro">
-    <b>音が出ます。韓国語をタップしてください</b>
-    韓国語の文字（点線の下線）やスピーカーボタンをタップすると、発音が再生されます。速度の切替・繰り返し・停止は画面下のバーから。フレーズ集は「連続再生」でシャドーイングできます。聞き取りクイズは<a href="#quiz">第5章</a>にあります。
-    <span id="voiceNote"></span>
-  </div>
-</header>
 
-<nav class="toc" aria-label="目次">
+  <header class="hero compact" id="top">
+    <span class="badge">完全ゼロ専用 ・ 旅行＋ドラマ字幕なし</span>
+    <h1>韓国語マスター <span class="kr">한국어</span></h1>
+    <p class="lead">やることは1日分ずつ。下のDAYカードを開くと、その日に必要なものだけが出ます。韓国語をタップすると発音が再生されます（速度・停止は画面下のバー）。<span id="voiceNote"></span></p>
+    <div class="progress-wrap">
+      <div class="progress-label" id="homeProgressLabel">14日プラン進捗 0 / 14</div>
+      <div class="progress-bar"><div class="progress-fill" id="homeProgressFill"></div></div>
+    </div>
+  </header>
+
+  <section style="margin-top:26px">
+    <div class="sec-head"><h2 style="font-size:clamp(21px,5vw,27px)">最初に読む（5分）</h2></div>
+    <p class="sec-sub">ここだけ読めば始められます。詳しい説明は全部「DAY14のあと」に資料として置いてあります。</p>
+    <div class="read-first">
+      <div class="rf"><h3>到達点（1日60分・正直な目安）</h3>
+        <ul><li><b>3日</b>：看板・メニューが読める</li>
+        <li><b>2週間</b>：旅行会話が回る（この14日プラン）</li>
+        <li><b>1〜2ヶ月</b>：日常の意思疎通</li>
+        <li><b>9〜15ヶ月</b>：慣れたドラマなら字幕なしで大意</li></ul>
+        <p><small>「3ヶ月で字幕なし完全理解」は嘘だと思ってください。理由は<a href="#method">資料のロードマップ</a>に。</small></p></div>
+      <div class="rf"><h3>方法の要点</h3>
+        <ul><li>語尾は<b>ヘヨ体（〜해요）1本</b>。敬語の最上級は後回し</li>
+        <li>日本語と語順・助詞がほぼ同じ。漢字語は約6割共通</li>
+        <li>単語は文の塊で覚える。カタカナ読みに頼らない</li>
+        <li>初日から喋る。詰まった所が覚えるべき場所</li></ul></div>
+      <div class="rf"><h3>毎日の回し方（順番が大事）</h3>
+        <ul><li><b>復習</b>10分：昨日間違えた文だけ再テスト</li>
+        <li><b>聞く＋シャドーイング</b>20分：同じ音声を3回</li>
+        <li><b>新しい型</b>15分：その日のDAYの内容</li>
+        <li><b>喋る</b>15分：ロールプレイ／独り言実況。ここは削らない</li></ul>
+        <p><small>30分の日は半分ずつ。喋る時間だけは残してください。</small></p></div>
+      <div class="rf"><h3>覚え方の大原則</h3>
+        <p><b>答えを見る前に、見ずに声に出して思い出す。</b>間違えた文だけ翌日に回し、言えた文は卒業。7割できたら次へ進んでください。完璧になるまで同じ日に留まる方が遅くなります。</p></div>
+    </div>
+  </section>
+
+  <section style="margin-top:30px">
+    <div class="sec-head"><h2 style="font-size:clamp(21px,5vw,27px)">DAY1〜DAY14</h2></div>
+    <p class="sec-sub">1日1カード。開くとその日の分だけ表示されます。</p>
+    <div class="day-grid">
+<a class="day-card" href="#day1" data-daycard="1"><span class="dn"><small>DAY</small><b>1</b></span><span class="dt"><b>ハングルを読む＋生存5文</b><span>目安 35〜60分</span></span><span class="dst" data-daystatus="1">未完了</span></a>
+<a class="day-card" href="#day2" data-daycard="2"><span class="dn"><small>DAY</small><b>2</b></span><span class="dt"><b>パッチム・音変化＋数字と値段</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="2">未完了</span></a>
+<a class="day-card" href="#day3" data-daycard="3"><span class="dn"><small>DAY</small><b>3</b></span><span class="dt"><b>自己紹介（〜です／〜は）</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="3">未完了</span></a>
+<a class="day-card" href="#day4" data-daycard="4"><span class="dn"><small>DAY</small><b>4</b></span><span class="dt"><b>ヘヨ体（現在）＋核動詞15</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="4">未完了</span></a>
+<a class="day-card" href="#day5" data-daycard="5"><span class="dn"><small>DAY</small><b>5</b></span><span class="dt"><b>注文する（〜を／〜で）</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="5">未完了</span></a>
+<a class="day-card" href="#day6" data-daycard="6"><span class="dn"><small>DAY</small><b>6</b></span><span class="dt"><b>過去形（昨日したこと）</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="6">未完了</span></a>
+<a class="day-card" href="#day7" data-daycard="7"><span class="dn"><small>DAY</small><b>7</b></span><span class="dt"><b>復習＋食堂ロールプレイ</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="7">未完了</span></a>
+<a class="day-card" href="#day8" data-daycard="8"><span class="dn"><small>DAY</small><b>8</b></span><span class="dt"><b>希望と予定（〜したい／〜します）</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="8">未完了</span></a>
+<a class="day-card" href="#day9" data-daycard="9"><span class="dn"><small>DAY</small><b>9</b></span><span class="dt"><b>お願いする（〜してください）</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="9">未完了</span></a>
+<a class="day-card" href="#day10" data-daycard="10"><span class="dn"><small>DAY</small><b>10</b></span><span class="dt"><b>疑問詞＋場所・移動</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="10">未完了</span></a>
+<a class="day-card" href="#day11" data-daycard="11"><span class="dn"><small>DAY</small><b>11</b></span><span class="dt"><b>否定（〜しません／〜できません）</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="11">未完了</span></a>
+<a class="day-card" href="#day12" data-daycard="12"><span class="dn"><small>DAY</small><b>12</b></span><span class="dt"><b>できる／しなければ</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="12">未完了</span></a>
+<a class="day-card" href="#day13" data-daycard="13"><span class="dn"><small>DAY</small><b>13</b></span><span class="dt"><b>買い物＋困ったとき総ざらい</b><span>目安 45〜60分</span></span><span class="dst" data-daystatus="13">未完了</span></a>
+<a class="day-card" href="#day14" data-daycard="14"><span class="dn"><small>DAY</small><b>14</b></span><span class="dt"><b>卒業テスト（通しロールプレイ）</b><span>目安 60分</span></span><span class="dst" data-daystatus="14">未完了</span></a>
+    </div>
+    <a class="after-card" href="#after"><b>DAY14のあと →</b>
+    <span>15日目以降のドラマ学習・30/90日プラン・覚え方のコツ詳細・全章の資料。普段は開かなくて大丈夫です。</span></a>
+  </section>
+</div>
+
+<div class="view" id="view-day1" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 1 / 14</span>
+  <h2>ハングルを読む＋生存5文</h2><p class="day-meta">目安 35〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>母音10・子音14の表を声に出して読む</span></li><li><span class="box" aria-hidden="true"></span><span>第1課 Step1〜3をやる（読み・生存5文・差し替えドリル）</span></li><li><span class="box" aria-hidden="true"></span><span>合格ライン3つをチェックする</span></li></ul></div>
+  <div data-clone="hangul:0;hangul:1;hangul:2;hangul:3"></div>
+  
+  <div data-move="lesson1"></div>
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="1"> DAY1 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#home">← ホーム</a><a class="primary" href="#day2">DAY2へ →</a></div>
+</div>
+
+<div class="view" id="view-day2" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 2 / 14</span>
+  <h2>パッチム・音変化＋数字と値段</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>昨日の生存5文を見ずに言う（復習5分）</span></li><li><span class="box" aria-hidden="true"></span><span>パッチム7音と音変化4つを読む</span></li><li><span class="box" aria-hidden="true"></span><span>数字2系統を確認し、聞き取りクイズ（値段＋最小対立）で10問</span></li></ul></div>
+  <div data-clone="hangul:4;hangul:5;core:5;core:6"></div>
+  
+  <div data-move="quiz"></div>
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="2"> DAY2 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day1">← DAY1</a><a class="primary" href="#day3">DAY3へ →</a></div>
+</div>
+
+<div class="view" id="view-day3" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 3 / 14</span>
+  <h2>自己紹介（〜です／〜は）</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>昨日の間違いを復習（5分）</span></li><li><span class="box" aria-hidden="true"></span><span>助詞の表で 은/는（は）を確認する</span></li><li><span class="box" aria-hidden="true"></span><span>挨拶フレーズを連続再生でシャドーイング</span></li><li><span class="box" aria-hidden="true"></span><span>自己紹介3文を何も見ずに言う</span></li></ul></div>
+  <div data-clone="core:0;core:1;phrases:1"></div>
+  <div class="card"><h3>自己紹介3文（声に出して覚える）</h3><ul class="phrases">
+  <li><span class="ko">안녕하세요. 저는 일본 사람이에요.</span><span class="ja">こんにちは。私は日本人です</span></li>
+  <li><span class="ko">한국어를 공부하고 있어요.</span><span class="ja">韓国語を勉強しています</span></li>
+  <li><span class="ko">일본에서 왔어요.</span><span class="ja">日本から来ました</span></li></ul>
+  <p><small>名前を入れるなら <span class="kr">저는 ___이에요.</span>（パッチムなしの名前は <span class="kr">예요</span>）。</small></p></div>
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="3"> DAY3 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day2">← DAY2</a><a class="primary" href="#day4">DAY4へ →</a></div>
+</div>
+
+<div class="view" id="view-day4" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 4 / 14</span>
+  <h2>ヘヨ体（現在）＋核動詞15</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分（自己紹介＋挨拶）</span></li><li><span class="box" aria-hidden="true"></span><span>ヘヨ体の作り方3パターンを読む</span></li><li><span class="box" aria-hidden="true"></span><span>核動詞の上半分15個を、文の形で声に出す</span></li></ul></div>
+  <div data-clone="core:2;core:3;phrases:8@chips=15"></div>
+  
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="4"> DAY4 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day3">← DAY3</a><a class="primary" href="#day5">DAY5へ →</a></div>
+</div>
+
+<div class="view" id="view-day5" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 5 / 14</span>
+  <h2>注文する（〜を／〜で）</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分（核動詞15）</span></li><li><span class="box" aria-hidden="true"></span><span>助詞 을/를（を）と 에/에서（に／で）を確認</span></li><li><span class="box" aria-hidden="true"></span><span>食事フレーズを連続再生でシャドーイングし、注文の流れを演じる</span></li></ul></div>
+  <div data-clone="core:0;phrases:2"></div>
+  
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="5"> DAY5 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day4">← DAY4</a><a class="primary" href="#day6">DAY6へ →</a></div>
+</div>
+
+<div class="view" id="view-day6" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 6 / 14</span>
+  <h2>過去形（昨日したこと）</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分（注文フレーズ）</span></li><li><span class="box" aria-hidden="true"></span><span>過去形 -았/었어요 の行を読む</span></li><li><span class="box" aria-hidden="true"></span><span>下の例文を「昨日〜しました」に変えて言う</span></li></ul></div>
+  <div data-clone="core:4@rows=3"></div>
+  <div class="card"><h3>過去形ドリル（先に声に出してから開く）</h3>
+  <button class="reveal" type="button" aria-expanded="false"><span class="q" style="font-family:'Noto Sans JP',sans-serif;font-size:20px">「昨日、ご飯を食べました」</span><span class="tap">答えを見る</span><span class="a"><span class="kr-lg">어제 밥을 먹었어요.</span></span></button>
+  <button class="reveal" type="button" aria-expanded="false"><span class="q" style="font-family:'Noto Sans JP',sans-serif;font-size:20px">「昨日、映画を見ました」</span><span class="tap">答えを見る</span><span class="a"><span class="kr-lg">어제 영화를 봤어요.</span></span></button>
+  <button class="reveal" type="button" aria-expanded="false"><span class="q" style="font-family:'Noto Sans JP',sans-serif;font-size:20px">「昨日、勉強しました」</span><span class="tap">答えを見る</span><span class="a"><span class="kr-lg">어제 공부했어요.</span></span></button>
+  <p><small><span class="kr">어제</span>＝昨日、<span class="kr">오늘</span>＝今日、<span class="kr">내일</span>＝明日。時間を先に置くだけで文になります。</small></p></div>
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="6"> DAY6 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day5">← DAY5</a><a class="primary" href="#day7">DAY7へ →</a></div>
+</div>
+
+<div class="view" id="view-day7" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 7 / 14</span>
+  <h2>復習＋食堂ロールプレイ</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>ここまでの間違いを全部再テスト（10分）</span></li><li><span class="box" aria-hidden="true"></span><span>会話をつなぐフレーズをシャドーイング</span></li><li><span class="box" aria-hidden="true"></span><span>食堂ロールプレイ：入店→注文→お会計を通しで演じる（合言葉をコピーして会話練習でも可）</span></li></ul></div>
+  <div data-clone="phrases:6;loop:2"></div>
+  
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="7"> DAY7 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day6">← DAY6</a><a class="primary" href="#day8">DAY8へ →</a></div>
+</div>
+
+<div class="view" id="view-day8" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 8 / 14</span>
+  <h2>希望と予定（〜したい／〜します）</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分</span></li><li><span class="box" aria-hidden="true"></span><span>-고 싶어요 と -(으)ㄹ 거예요 の行を読む</span></li><li><span class="box" aria-hidden="true"></span><span>「〜したい」「明日〜します」を各5文、声に出す</span></li></ul></div>
+  <div data-clone="core:4@rows=5,4"></div>
+  <div class="card"><h3>例文（差し替えて言う）</h3><ul class="phrases">
+  <li><span class="ko">한국에 가고 싶어요.</span><span class="ja">韓国に行きたいです</span></li>
+  <li><span class="ko">맛있는 거 먹고 싶어요.</span><span class="ja">美味しいものが食べたいです</span></li>
+  <li><span class="ko">내일 한국에 갈 거예요.</span><span class="ja">明日、韓国に行きます</span></li>
+  <li><span class="ko">오늘은 집에서 쉴 거예요.</span><span class="ja">今日は家で休みます</span></li></ul></div>
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="8"> DAY8 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day7">← DAY7</a><a class="primary" href="#day9">DAY9へ →</a></div>
+</div>
+
+<div class="view" id="view-day9" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 9 / 14</span>
+  <h2>お願いする（〜してください）</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分</span></li><li><span class="box" aria-hidden="true"></span><span>-아/어 주세요 の行を読む</span></li><li><span class="box" aria-hidden="true"></span><span>塊フレーズ（물 주세요 等）をシャドーイング</span></li><li><span class="box" aria-hidden="true"></span><span>お願い文を5つ作って言う</span></li></ul></div>
+  <div data-clone="core:4@rows=6;memory:2"></div>
+  
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="9"> DAY9 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day8">← DAY8</a><a class="primary" href="#day10">DAY10へ →</a></div>
+</div>
+
+<div class="view" id="view-day10" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 10 / 14</span>
+  <h2>疑問詞＋場所・移動</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分</span></li><li><span class="box" aria-hidden="true"></span><span>疑問詞8つ（뭐・언제・어디…）を声に出す</span></li><li><span class="box" aria-hidden="true"></span><span>移動フレーズをシャドーイングし、道を聞く流れを演じる</span></li></ul></div>
+  <div data-clone="core:4@lastp;phrases:4"></div>
+  
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="10"> DAY10 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day9">← DAY9</a><a class="primary" href="#day11">DAY11へ →</a></div>
+</div>
+
+<div class="view" id="view-day11" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 11 / 14</span>
+  <h2>否定（〜しません／〜できません）</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分</span></li><li><span class="box" aria-hidden="true"></span><span>있어요/없어요 の行と、안/못 の違いを読む</span></li><li><span class="box" aria-hidden="true"></span><span>「〜しません」「〜できません」を各3文言う</span></li></ul></div>
+  <div data-clone="core:4@rows=2"></div>
+  <div class="card"><h3>否定の例文</h3><ul class="phrases">
+  <li><span class="ko">오늘은 안 가요.</span><span class="ja">今日は行きません（自分の意思）</span></li>
+  <li><span class="ko">한국어를 못 해요.</span><span class="ja">韓国語ができません（能力・状況）</span></li>
+  <li><span class="ko">시간이 없어요.</span><span class="ja">時間がありません</span></li>
+  <li><span class="ko">괜찮아요. 문제 없어요.</span><span class="ja">大丈夫です。問題ありません</span></li></ul></div>
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="11"> DAY11 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day10">← DAY10</a><a class="primary" href="#day12">DAY12へ →</a></div>
+</div>
+
+<div class="view" id="view-day12" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 12 / 14</span>
+  <h2>できる／しなければ</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分</span></li><li><span class="box" aria-hidden="true"></span><span>-(으)ㄹ 수 있어요 と -아/어야 해요 の行を読む</span></li><li><span class="box" aria-hidden="true"></span><span>自分のことで各3文言う（話せること・やらなければいけないこと）</span></li></ul></div>
+  <div data-clone="core:4@rows=7,8"></div>
+  <div class="card"><h3>例文</h3><ul class="phrases">
+  <li><span class="ko">한국어를 조금 말할 수 있어요.</span><span class="ja">韓国語を少し話せます</span></li>
+  <li><span class="ko">오늘은 일찍 자야 해요.</span><span class="ja">今日は早く寝なければいけません</span></li>
+  <li><span class="ko">내일 일찍 일어나야 해요.</span><span class="ja">明日、早く起きなければいけません</span></li></ul></div>
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="12"> DAY12 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day11">← DAY11</a><a class="primary" href="#day13">DAY13へ →</a></div>
+</div>
+
+<div class="view" id="view-day13" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 13 / 14</span>
+  <h2>買い物＋困ったとき総ざらい</h2><p class="day-meta">目安 45〜60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>復習5分</span></li><li><span class="box" aria-hidden="true"></span><span>買い物フレーズをシャドーイング</span></li><li><span class="box" aria-hidden="true"></span><span>困ったときフレーズをシャドーイング</span></li><li><span class="box" aria-hidden="true"></span><span>値段の聞き取りクイズ（DAY2）で仕上げ10問</span></li></ul></div>
+  <div data-clone="phrases:3;phrases:5"></div>
+  <div class="note info"><b>仕上げの聞き取りクイズ</b>値段の聞き取りは<a href="#day2">DAY2の聞き取りクイズ</a>で10問やってください。</div>
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="13"> DAY13 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day12">← DAY12</a><a class="primary" href="#day14">DAY14へ →</a></div>
+</div>
+
+<div class="view" id="view-day14" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="day-head"><span class="day-badge">DAY 14 / 14</span>
+  <h2>卒業テスト（通しロールプレイ）</h2><p class="day-meta">目安 60分（30分版：復習と声出しを優先し、残りは翌日へ）・韓国語をタップすると音が出ます</p></div>
+  <div class="card"><h3>今日やること</h3><ul class="today-list"><li><span class="box" aria-hidden="true"></span><span>食堂→買い物→道案内を通しで演じる（合言葉で会話練習でも可）</span></li><li><span class="box" aria-hidden="true"></span><span>詰まった文を最大5つメモする（＝明日から の復習リスト）</span></li><li><span class="box" aria-hidden="true"></span><span>終わったら「DAY14のあと」へ。15日目からドラマ学習が始まります</span></li></ul></div>
+  <div data-clone="phrases:6;loop:2"></div>
+  
+  
+  <label class="day-done-wrap"><input type="checkbox" class="prog day-done" data-day="14"> DAY14 完了（ホームに反映されます）</label>
+  <div class="day-nav"><a href="#day13">← DAY13</a><a class="primary" href="#after">DAY14のあとへ →</a></div>
+</div>
+
+<div class="view" id="view-after" hidden>
+  <a class="back-link" href="#home">← ホーム（DAY一覧）</a>
+  <div class="view-head"><h2>DAY14のあと</h2>
+  <p class="sec-sub">15日目以降の進め方と、全章の資料です。DAY1〜14の間は、ここを開かなくても進められます。聞き取りクイズは<a href="#day2">DAY2</a>、第1課は<a href="#day1">DAY1</a>にあります。</p></div>
+  <nav class="toc" aria-label="目次">
   <div class="row">
     <a href="#method">0 方法と到達点</a>
     <a href="#hangul">1 ハングル</a>
@@ -295,11 +599,10 @@ footer li{margin-bottom:4px}
     <a href="#memory">5 覚え方のコツ</a>
     <a href="#plan">6 14日〜1年プラン</a>
     <a href="#drama">7 ドラマ攻略</a>
-    <a href="#lesson1">8 今日の第1課</a>
+    <a href="#day1">8 今日の第1課（DAY1でやる）</a>
   </div>
 </nav>
-
-<section id="method">
+  <section id="method">
   <div class="sec-head"><span class="sec-num">0</span><h2>最強メソッドと、正直な到達点</h2></div>
   <p class="sec-sub">世界の学習法を全部並べて、効く部品だけを組み合わせました。まず「いつ何ができるか」を正直に。</p>
 
@@ -363,7 +666,6 @@ footer li{margin-bottom:4px}
   <div class="note bad"><b>捨てるもの（最短の正体はここ）</b>
   敬語の最上級（<span class="kr">합쇼체</span>：〜<span class="kr">입니다</span>／〜<span class="kr">합니다</span>）を最初に覚えること／文法用語と活用表の暗記／単語帳の単独暗記／カタカナ読みへの依存（発音を壊す最大要因）／分からないドラマの垂れ流し／時代劇の言葉遣い。代わりに<b>ヘヨ体（〜<span class="kr">해요</span>）1本</b>で旅行も日常も全部回します。</div>
 </section>
-
 <section id="hangul">
   <div class="sec-head"><span class="sec-num">1</span><h2>ハングル最速読解（2〜3日で終わらせる）</h2></div>
   <p class="sec-sub">ハングルは「子音＋母音（＋下の子音）」を1ブロックに組むだけの表音文字。<span class="kr-lg">가</span> ＝ ㄱ（k/g）＋ ㅏ（a）。覚えるのは部品だけです。表は声に出しながら見てください。</p>
@@ -446,7 +748,6 @@ footer li{margin-bottom:4px}
     <p>読みに詰まったら「書いてある通り」ではなく「音の塊」で聞き直すのがコツです。</p>
   </div>
 </section>
-
 <section id="core">
   <div class="sec-head"><span class="sec-num">2</span><h2>これだけで喋れる核文型</h2></div>
   <p class="sec-sub">文法用語は覚えません。型を「文ごと」覚えて、単語だけ差し替えます。語尾はヘヨ体1本です。</p>
@@ -517,7 +818,6 @@ footer li{margin-bottom:4px}
   </div>
   <div class="point"><span class="pt">覚え方ポイント</span>数字は表で暗記せず、<b>値段の聞き取りとセット</b>で覚えます。「<span class="kr">만 원</span>（1万ウォン）」「<span class="kr">오천 원</span>（5千ウォン）」を聞いて金額を言う練習を毎日2分。旅行で一番使う数字から先に耳に入ります。</div>
 </section>
-
 <section id="phrases">
   <div class="sec-head"><span class="sec-num">3</span><h2>場面別フレーズと核単語</h2></div>
   <p class="sec-sub">カタカナは付けません（第1課だけ例外）。ハングルを読み、声に出して覚えます。単語は必ず文の中で。</p>
@@ -626,7 +926,6 @@ footer li{margin-bottom:4px}
     </div>
   </div>
 </section>
-
 <section id="loop">
   <div class="sec-head"><span class="sec-num">4</span><h2>毎日の回し方</h2></div>
   <p class="sec-sub">順番が大事。<b>復習 → 聞く → 新しい型 → 喋る</b>。喋る時間は絶対に削りません。テキストを眺める時間はゼロに近づけて、「見ずに言う→答え合わせ」を繰り返します。</p>
@@ -655,7 +954,6 @@ footer li{margin-bottom:4px}
     <p><small>ルール：会話中は直さない（流れを止めない）。修正は最後にまとめて最大3つ。間違えた文は翌日最初に再テスト。</small></p>
   </div>
 </section>
-
 <section id="memory">
   <div class="sec-head"><span class="sec-num">5</span><h2>覚え方のコツ</h2></div>
   <p class="sec-sub">同じ時間でも、覚え方で定着は大きく変わります。ここは「何を覚えるか」ではなく「どう覚えるか」の章です。全部を一度にやる必要はありません。まず1つ目の原則だけ守ってください。</p>
@@ -866,7 +1164,6 @@ footer li{margin-bottom:4px}
     </ul>
   </div>
 </section>
-
 <section id="plan">
   <div class="sec-head"><span class="sec-num">6</span><h2>14日 → 90日 → 1年プラン</h2></div>
   <p class="sec-sub">順番を固定するのが効率の正体です。ゼロのままドラマを流し見ても音はノイズのまま。先に「喋る骨格」を作ると、音が単語に分解されて聞こえ始めます。</p>
@@ -875,7 +1172,7 @@ footer li{margin-bottom:4px}
     <h3>最初の14日：旅行スプリント</h3>
     <div class="tbl-wrap"><table class="tbl">
       <tr><th>日</th><th>内容</th></tr>
-      <tr><td><b>Day1</b></td><td>ハングル母音・子音＋生存5文（→ <a href="#lesson1">第8章 今日の第1課</a>）</td></tr>
+      <tr><td><b>Day1</b></td><td>ハングル母音・子音＋生存5文（→ <a href="#day1">DAY1 今日の第1課</a>）</td></tr>
       <tr><td><b>Day2</b></td><td>パッチム＋音変化＋数字（値段の聞き取り開始）</td></tr>
       <tr><td><b>Day3</b></td><td><span class="kr">이에요/예요</span>、<span class="kr">은/는</span>、自己紹介</td></tr>
       <tr><td><b>Day4</b></td><td>ヘヨ体（現在）と核動詞15</td></tr>
@@ -928,7 +1225,6 @@ footer li{margin-bottom:4px}
     <div class="note info"><b>判定ルール</b>詰まった回数が減り、初見クリップの正答が増えていれば方法は合っています。2週間数字が動かなければ、量を増やす前に配分を変えてください。</div>
   </div>
 </section>
-
 <section id="drama">
   <div class="sec-head"><span class="sec-num">7</span><h2>ドラマ攻略：シーン6ステップ</h2></div>
   <p class="sec-sub">題材は<b>現代の日常ドラマ一択</b>（時代劇・医療・法廷は専門語彙が多すぎる）。同じ作品を続けるほど単語が繰り返されて定着します。開始は15日目から。</p>
@@ -960,27 +1256,25 @@ footer li{margin-bottom:4px}
     </ul>
   </div>
 </section>
-
 <section id="lesson1">
-  <div class="sec-head"><span class="sec-num">8</span><h2>今日の第1課（35分）</h2></div>
-  <p class="sec-sub">ここだけやれば今日は合格です。答えはタップで開きます。<b>先に声に出してから</b>開いてください（思い出す練習が暗記に勝ちます）。</p>
-
-  <div class="point"><span class="pt">覚え方ポイント</span>答えは<b>開く前に必ず声に出して</b>ください。間違えても構いません。「思い出そうとして間違えた文」ほど記憶に残るので、タップは答え合わせ専用です。</div>
+  <div class="sec-head"><span class="sec-num">8</span><h2>今日の第1課（DAY1）</h2></div>
+  <p class="sec-sub">35分で終わる最初の課です。上の母音・子音表を見ながら、声に出して進めてください。カタカナ読みは今日だけの補助です。</p>
 
   <div class="card">
-    <h3>Step 1　ハングルを読む（15分）</h3>
-    <p>第1章の母音10・子音14の表を声に出してから、下の6つを読んでみてください。</p>
-    <button class="reveal" type="button" aria-expanded="false"><span class="q">가나다라</span><span class="tap">答えを見る</span><span class="a">カナダラ（子音＋母音の基本形）</span></button>
-    <button class="reveal" type="button" aria-expanded="false"><span class="q">학교</span><span class="tap">答えを見る</span><span class="a">ハッキョ ＝ 学校（漢字語）</span></button>
-    <button class="reveal" type="button" aria-expanded="false"><span class="q">물</span><span class="tap">答えを見る</span><span class="a">ムル ＝ 水（パッチム ㄹ）</span></button>
-    <button class="reveal" type="button" aria-expanded="false"><span class="q">밥</span><span class="tap">答えを見る</span><span class="a">パプ ＝ ご飯（パッチム ㅂ）</span></button>
-    <button class="reveal" type="button" aria-expanded="false"><span class="q">친구</span><span class="tap">答えを見る</span><span class="a">チング ＝ 友達</span></button>
-    <button class="reveal" type="button" aria-expanded="false"><span class="q">감사합니다</span><span class="tap">答えを見る</span><span class="a">カムサハムニダ ＝ ありがとうございます（鼻音化で [감사함니다]）</span></button>
+    <h3>Step1 ハングルを読む（15分）</h3>
+    <p>まず母音10と子音14の表を声に出して読みます。次に下の単語を、答えを開く前に声に出して読んでみてください。</p>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">가나다라</span><span class="tap">答えを見る</span><span class="a">カナダラ（ㄱㄴㄷㄹ＋ㅏ。読みの練習用）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">학교</span><span class="tap">答えを見る</span><span class="a">ハッキョ（学校）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">물</span><span class="tap">答えを見る</span><span class="a">ムル（水）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">밥</span><span class="tap">答えを見る</span><span class="a">パプ（ご飯）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">친구</span><span class="tap">答えを見る</span><span class="a">チング（友達）</span></button>
+    <button class="reveal" type="button" aria-expanded="false"><span class="q">감사합니다</span><span class="tap">答えを見る</span><span class="a">カムサハムニダ（ありがとうございます）</span></button>
+    <p><small>詰まったら「聞く」ボタンで音を確認して、もう一度声に出してください。ゆっくりで大丈夫です。</small></p>
   </div>
 
   <div class="card">
-    <h3>Step 2　生存5文を口に入れる（10分）</h3>
-    <p>各5回、声に出して。カタカナ補助は<b>今日だけ</b>です。明日からはハングルだけ見てください。</p>
+    <h3>Step2 生存5文を口に入れる（10分）</h3>
+    <p>旅行でまず使う5文です。各5回、声に出してください。右のボタンで発音が聞けます。</p>
     <ul class="phrases">
       <li><span class="ko">안녕하세요.</span><span class="ja">アンニョンハセヨ（こんにちは）</span></li>
       <li><span class="ko">감사합니다.</span><span class="ja">カムサハムニダ（ありがとうございます）</span></li>
@@ -991,46 +1285,39 @@ footer li{margin-bottom:4px}
   </div>
 
   <div class="card">
-    <h3>Step 3　差し替えドリル（10分）</h3>
-    <p>型は2つだけ。単語をタップして文を作り、声に出してください。</p>
-
-    <p class="big" style="margin-top:16px">型A：私は___です</p>
-    <div class="drill-out" id="outA">저는 ___이에요.</div>
-    <p class="drill-ja" id="jaA">単語を選んでください</p>
+    <h3>Step3 差し替えドリル（10分）</h3>
+    <p>型は2つだけ。単語ボタンをタップすると文が変わります。表示された文を声に出してから、次を押してください。</p>
+    <p class="big">型1：<span class="kr">저는 ___이에요/예요.</span>（私は___です）</p>
+    <div class="drill-out" id="outA">저는 학생이에요.</div>
+    <p class="drill-ja" id="jaA">私は学生です　— 声に出して言ってみよう</p>
     <div class="pick" id="pickA">
-      <button type="button" data-ko="저는 학생이에요." data-ja="私は学生です">학생<small>学生</small></button>
-      <button type="button" data-ko="저는 일본 사람이에요." data-ja="私は日本人です">일본 사람<small>日本人</small></button>
-      <button type="button" data-ko="저는 회사원이에요." data-ja="私は会社員です">회사원<small>会社員</small></button>
-      <button type="button" data-ko="저는 친구예요." data-ja="私は友達です（パッチムなし→예요）">친구<small>友達</small></button>
+      <button type="button" data-ko="저는 학생이에요." data-ja="私は学生です"><span class="kr">학생</span><small>学生</small></button>
+      <button type="button" data-ko="저는 일본 사람이에요." data-ja="私は日本人です"><span class="kr">일본 사람</span><small>日本人</small></button>
+      <button type="button" data-ko="저는 회사원이에요." data-ja="私は会社員です"><span class="kr">회사원</span><small>会社員</small></button>
     </div>
-    <p><small>パッチムあり→<span class="kr">이에요</span>、なし→<span class="kr">예요</span>。上の4つで違いを確認してください。</small></p>
-
-    <p class="big" style="margin-top:22px">型B：___ください</p>
-    <div class="drill-out" id="outB">___ 주세요.</div>
-    <p class="drill-ja" id="jaB">単語を選んでください</p>
+    <p class="big" style="margin-top:22px">型2：<span class="kr">___ 주세요.</span>（___ください）</p>
+    <div class="drill-out" id="outB">물 주세요.</div>
+    <p class="drill-ja" id="jaB">水ください　— 声に出して言ってみよう</p>
     <div class="pick" id="pickB">
-      <button type="button" data-ko="물 주세요." data-ja="水ください">물<small>水</small></button>
-      <button type="button" data-ko="메뉴 주세요." data-ja="メニューください">메뉴<small>メニュー</small></button>
-      <button type="button" data-ko="맥주 주세요." data-ja="ビールください">맥주<small>ビール</small></button>
-      <button type="button" data-ko="커피 주세요." data-ja="コーヒーください">커피<small>コーヒー</small></button>
+      <button type="button" data-ko="물 주세요." data-ja="水ください"><span class="kr">물</span><small>水</small></button>
+      <button type="button" data-ko="메뉴 주세요." data-ja="メニューください"><span class="kr">메뉴</span><small>メニュー</small></button>
+      <button type="button" data-ko="맥주 주세요." data-ja="ビールください"><span class="kr">맥주</span><small>ビール</small></button>
+      <button type="button" data-ko="커피 주세요." data-ja="コーヒーください"><span class="kr">커피</span><small>コーヒー</small></button>
     </div>
   </div>
 
   <div class="card">
     <h3>今日の合格ライン</h3>
-    <p>できたらタップしてチェック。進捗はこの端末に保存され、次に開いたときも残ります。</p>
+    <p>できたらタップしてチェックしてください。7割で合格、完璧は要りません。</p>
     <div class="selfcheck" id="checks">
-      <button type="button">知らない単語をゆっくり読める</button>
+      <button type="button">ハングルの表を見ながら、知らない単語をゆっくり読める</button>
       <button type="button">生存5文を何も見ずに言える</button>
-      <button type="button">差し替え8文を声に出せる</button>
+      <button type="button">Step3の7文を声に出せる</button>
     </div>
-    <p id="checkMsg" style="margin-top:14px;font-weight:700"></p>
-    <div class="note good"><b>終わったら</b>
-    チャットで「第1課終わった」と送るか、Step 1の読みを音声で送ってください。発音をチェックして、Day2（パッチム＋数字）を出します。</div>
+    <p id="checkMsg" style="margin-top:12px;font-weight:700">声に出してからチェックしよう。</p>
   </div>
 </section>
-
-<footer>
+  <footer>
   <p><b>出典・参考にした方法</b></p>
   <ul class="tight">
     <li>米国国務省 Foreign Service Institute（FSI）の言語習得時間の目安（韓国語は英語話者にとって最も難しい区分、約2,200時間）</li>
@@ -1044,10 +1331,10 @@ footer li{margin-bottom:4px}
   </ul>
   <p>到達点の期間は1日60分を毎日続けた場合の目安で、個人差があります。</p>
 </footer>
+</div>
 
-<div class="bottombar">
-  <div class="inner">
-    <div class="player" aria-label="音声プレイヤー">
+<div class="bottombar"><div class="inner">
+<div class="player" aria-label="音声プレイヤー">
       <span class="status" id="playerStatus">韓国語をタップすると再生されます</span>
       <div class="seg" role="group" aria-label="再生速度">
         <button type="button" id="rateSlow" aria-pressed="false">ゆっくり</button>
@@ -1056,19 +1343,99 @@ footer li{margin-bottom:4px}
       <button type="button" class="pbtn" id="repeatBtn" disabled>繰り返し</button>
       <button type="button" class="pbtn" id="stopBtn">停止</button>
     </div>
-    <nav class="tabs" aria-label="メインナビゲーション">
-      <a href="#top" data-sec="top"><span class="ic">⌂</span>ホーム</a>
-      <a href="#hangul" data-sec="hangul"><span class="ic">가</span>ハングル</a>
-      <a href="#core" data-sec="core"><span class="ic">문</span>文型</a>
-      <a href="#phrases" data-sec="phrases"><span class="ic">말</span>フレーズ</a>
-      <a href="#memory" data-sec="memory"><span class="ic">覚</span>コツ</a>
-      <a href="#drama" data-sec="drama"><span class="ic">▶</span>ドラマ</a>
-      <a href="#lesson1" data-sec="lesson1"><span class="ic">1</span>第1課</a>
-    </nav>
-  </div>
-</div>
+    
+<nav class="tabs" aria-label="メインナビゲーション">
+  <a href="#home" data-sec="home"><span class="ic">⌂</span>ホーム</a>
+  <a href="#day1" id="tabNext"><span class="ic">▶</span><span id="tabNextLabel">次のDAY</span></a>
+  <a href="#after" data-sec="after"><span class="ic">後</span>DAY14のあと</a>
+</nav>
+</div></div>
 
 </div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- assemble day screens from existing chapters (clone / move) ---- */
+  function itemsOf(sec){
+    return document.querySelectorAll('#'+sec+' > .card, #'+sec+' > .point');
+  }
+  document.querySelectorAll('[data-clone]').forEach(function(host){
+    host.getAttribute('data-clone').split(';').forEach(function(spec){
+      if(!spec) return;
+      var mod = null, at = spec.indexOf('@');
+      if(at >= 0){ mod = spec.slice(at+1); spec = spec.slice(0, at); }
+      var p = spec.split(':'), src = itemsOf(p[0])[parseInt(p[1],10)];
+      if(!src) return;
+      var el = src.cloneNode(true);
+      el.removeAttribute('id');
+      el.querySelectorAll('[id]').forEach(function(x){ x.removeAttribute('id'); });
+      if(mod && mod.indexOf('rows=') === 0){
+        var keep = mod.slice(5).split(',').map(Number);
+        el.querySelectorAll('table tr').forEach(function(tr, i){
+          if(i !== 0 && keep.indexOf(i) < 0) tr.remove();
+        });
+        el.querySelectorAll(':scope > p').forEach(function(x){ x.remove(); });
+      } else if(mod === 'lastp'){
+        var tbl = el.querySelector('table'); if(tbl) tbl.remove();
+        var ps = el.querySelectorAll(':scope > p');
+        ps.forEach(function(x, i){ if(i < ps.length - 1) x.remove(); });
+        var h = el.querySelector('h3'); if(h) h.textContent = '疑問詞（語尾を上げるだけで質問になる）';
+      } else if(mod && mod.indexOf('chips=') === 0){
+        var n = parseInt(mod.slice(6), 10);
+        var chipGroups = el.querySelectorAll('.chips');
+        if(chipGroups[0]) chipGroups[0].querySelectorAll(':scope > span').forEach(function(c, i){ if(i >= n) c.remove(); });
+        if(chipGroups[1]) chipGroups[1].remove();
+        var hs = el.querySelectorAll('h3');
+        if(hs[0]) hs[0].textContent = '核動詞15（ヘヨ体で覚える）';
+        if(hs[1]) hs[1].remove();
+      }
+      host.appendChild(el);
+    });
+  });
+  document.querySelectorAll('[data-move]').forEach(function(host){
+    var target = document.getElementById(host.getAttribute('data-move'));
+    if(!target) return;
+    var note = document.createElement('div');
+    note.className = 'note info';
+    note.innerHTML = target.id === 'quiz'
+      ? '<b>聞き取りクイズはDAY2にあります</b><a href="#day2">DAY2を開く →</a>'
+      : '<b>第1課はDAY1にあります</b><a href="#day1">DAY1を開く →</a>';
+    target.parentNode.insertBefore(note, target);
+    host.appendChild(target);
+  });
+
+  /* ---- view routing: home / dayN / after (+ section anchors) ---- */
+  var views = document.querySelectorAll('.view');
+  function show(viewId, scrollEl){
+    views.forEach(function(v){ v.hidden = (v.id !== viewId); });
+    document.querySelectorAll('nav.tabs a').forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      a.classList.toggle('active',
+        (viewId === 'view-home' && href === '#home') ||
+        (viewId === 'view-after' && href === '#after') ||
+        (viewId.indexOf('view-day') === 0 && a.id === 'tabNext'));
+    });
+    if(scrollEl){ scrollEl.scrollIntoView(); }
+    else { window.scrollTo(0, 0); }
+  }
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    if(!h || h === 'home' || h === 'top'){ show('view-home'); return; }
+    if(/^day\d+$/.test(h) && document.getElementById('view-'+h)){ show('view-'+h); return; }
+    if(h === 'after'){ show('view-after'); return; }
+    var el = document.getElementById(h);
+    if(el){
+      var view = el.closest('.view');
+      show(view ? view.id : 'view-home', el);
+      return;
+    }
+    show('view-home');
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
 <script>
 (function(){
   // tap-to-reveal answers
@@ -1086,6 +1453,7 @@ footer li{margin-bottom:4px}
     var pick = document.getElementById(pickId);
     var out = document.getElementById(outId);
     var ja = document.getElementById(jaId);
+    if (!pick || !out || !ja) return;
     pick.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){
         pick.querySelectorAll('button').forEach(function(x){ x.classList.remove('sel'); });
@@ -1131,9 +1499,7 @@ footer li{margin-bottom:4px}
     });
   });
 })();
-</script>
-
-<script>
+</script><script>
 (function(){
   "use strict";
   var SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
@@ -1546,12 +1912,83 @@ footer li{margin-bottom:4px}
         }
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
-    ['top','hangul','core','phrases','memory','drama','lesson1'].forEach(function(id){
+    [].forEach(function(id){
       var el = document.getElementById(id);
       if (el) obs.observe(el);
     });
   }
 })();
 </script>
+<script>
+(function(){
+  "use strict";
+  function readStore(){
+    try { return JSON.parse(localStorage.getItem('korean-progress-v1') || '{}'); }
+    catch(e){ return {}; }
+  }
+  function writeStore(s){
+    try { localStorage.setItem('korean-progress-v1', JSON.stringify(s)); } catch(e){}
+  }
+  var themes = {};
+  document.querySelectorAll('[data-daycard]').forEach(function(card){
+    themes[card.getAttribute('data-daycard')] = card.querySelector('.dt b').textContent;
+  });
+  var syncing = false;
+  function sync(){
+    var store = readStore(), done = 0, next = 0;
+    for(var d = 1; d <= 14; d++){
+      var isDone = !!store['day' + d];
+      if(isDone) done++; else if(!next) next = d;
+      var card = document.querySelector('[data-daycard="' + d + '"]');
+      var st = document.querySelector('[data-daystatus="' + d + '"]');
+      var cb = document.querySelector('.day-done[data-day="' + d + '"]');
+      if(cb) cb.checked = isDone;
+      if(card){
+        card.classList.toggle('is-done', isDone);
+        card.classList.toggle('is-next', d === next);
+      }
+      if(st) st.textContent = isDone ? '完了 ✓' : (d === next ? '次はこれ' : '未完了');
+    }
+    document.getElementById('homeProgressLabel').textContent =
+      '14日プラン進捗 ' + done + ' / 14' + (done === 14 ? '　卒業テスト合格おめでとう！' : '');
+    document.getElementById('homeProgressFill').style.width = (done / 14 * 100) + '%';
+    var main = document.getElementById('nextMain');
+    var link = document.getElementById('nextLink');
+    var tab = document.getElementById('tabNext');
+    var tabLabel = document.getElementById('tabNextLabel');
+    if(next){
+      main.textContent = '次は DAY' + next + '：' + themes[next];
+      link.href = '#day' + next; link.textContent = 'DAY' + next + 'を開く →';
+      tab.href = '#day' + next; tabLabel.textContent = 'DAY' + next;
+    } else {
+      main.textContent = '14日完了！次はドラマ学習へ';
+      link.href = '#after'; link.textContent = 'DAY14のあとを開く →';
+      tab.href = '#after'; tabLabel.textContent = 'ドラマへ';
+    }
+  }
+  document.querySelectorAll('.day-done').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var store = readStore();
+      store['day' + cb.getAttribute('data-day')] = cb.checked;
+      writeStore(store);
+      // mirror into the plan table checkbox in the reference view
+      var planBoxes = document.querySelectorAll('#plan input.prog');
+      var planCb = planBoxes[parseInt(cb.getAttribute('data-day'), 10) - 1];
+      if(planCb && planCb.checked !== cb.checked){
+        syncing = true;
+        planCb.checked = cb.checked;
+        planCb.dispatchEvent(new Event('change'));
+        syncing = false;
+      }
+      sync();
+    });
+  });
+  document.querySelectorAll('#plan input.prog').forEach(function(cb){
+    cb.addEventListener('change', function(){ if(!syncing) sync(); });
+  });
+  sync();
+})();
+</script>
+
 </body>
 </html>
